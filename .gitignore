@@ -1,0 +1,12 @@
+target/
+**/target/
+
+.idea/
+.vscode/
+*.iml
+
+*.log
+*.tmp
+*.temp
+hs_err_pid*
+replay_pid*

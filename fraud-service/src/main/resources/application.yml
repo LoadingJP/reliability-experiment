@@ -1,0 +1,62 @@
+server:
+  port: 8081
+  tomcat:
+    threads:
+      max: 100
+      min-spare: 10
+    accept-count: 100
+    connection-timeout: 5000
+    # Required for Spring Boot's TomcatMetricsBinder to expose
+    # tomcat.threads.busy / tomcat.threads.current / tomcat.threads.config.max
+    # via Micrometer (see FraudMetrics Javadoc).
+    mbeanregistry:
+      enabled: true
+
+spring:
+  application:
+    name: fraud-service
+  # The "experiment" profile is NOT active by default. It exists solely to
+  # enable ExperimentControlController's POST /admin/kill for restart-recovery
+  # experiments. Activate explicitly: --spring.profiles.active=experiment
+  profiles:
+    active: default
+
+fraud:
+  fault:
+    normal-latency-ms: 50
+    slow-latency-ms: 4000
+    variable-latency-min-ms: 100
+    variable-latency-max-ms: 2000
+    intermittent-failure-percent: 30
+    timeout-mode-latency-ms: 3000
+    http-error-status-code: 500
+    # Disabled by default in all standard experimental profiles -- reliability
+    # success/failure must never be confounded with a legitimate fraud
+    # rejection. Enable only for tests/experiments that specifically target
+    # the business decision path.
+    business-rule-enabled: false
+    business-rule-amount-threshold: 10000.00
+    random-seed: 42
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      tomcat: true
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.jhabindra.research.fraudservice: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

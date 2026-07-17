@@ -22,13 +22,14 @@
 
     <!--
         Modules are added here only once they exist and have been built/tested.
-        Currently: fraud-service only. payment-service and event-consumer will
-        be added in subsequent checkpoints. Listing a module directory that
+        Currently: fraud-service and payment-service. event-consumer will be
+        added in a subsequent checkpoint. Listing a module directory that
         does not yet exist breaks Maven's reactor graph resolution even when
         using -pl to build a single module.
     -->
     <modules>
         <module>fraud-service</module>
+        <module>payment-service</module>
     </modules>
 
     <properties>

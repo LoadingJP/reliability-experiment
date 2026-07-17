@@ -1,0 +1,69 @@
+server:
+  port: 8080
+  tomcat:
+    mbeanregistry:
+      enabled: true
+
+spring:
+  application:
+    name: payment-service
+
+payment:
+  resilience-mode: BASELINE
+  ablation-cell: NONE
+  fraud:
+    base-url: http://localhost:8081
+    check-path: /fraud/check
+  client:
+    max-total-connections: 50
+    max-connections-per-route: 50
+    connection-request-timeout: 250ms
+    connect-timeout: 500ms
+    response-timeout: 1000ms
+    relaxed-response-timeout: 30s
+  retry:
+    max-attempts: 3
+    fixed-delay: 100ms
+    initial-delay: 100ms
+    multiplier: 2.0
+    jitter-factor: 0.25
+    retryable-http-statuses:
+      - 500
+      - 502
+      - 503
+      - 504
+  circuit-breaker:
+    sliding-window-type: COUNT_BASED
+    sliding-window-size: 10
+    minimum-number-of-calls: 5
+    failure-rate-threshold: 50
+    slow-call-rate-threshold: 100
+    slow-call-duration-threshold: 2s
+    wait-duration-in-open-state: 5s
+    permitted-number-of-calls-in-half-open-state: 2
+  bulkhead:
+    max-concurrent-calls: 25
+    max-wait-duration: 0ms
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      tomcat: true
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.jhabindra.research.paymentservice: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

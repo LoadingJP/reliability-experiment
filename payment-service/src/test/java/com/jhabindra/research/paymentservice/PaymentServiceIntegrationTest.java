@@ -76,6 +76,7 @@ class PaymentServiceIntegrationTest {
         FRAUD.reset(Scenario.NORMAL);
         postAdmin("/admin/resilience-mode?mode=BASELINE");
         postAdmin("/admin/ablation-cell?cell=NONE");
+        postAdmin("/admin/idempotency-mode?mode=NONE");
     }
 
     @Test

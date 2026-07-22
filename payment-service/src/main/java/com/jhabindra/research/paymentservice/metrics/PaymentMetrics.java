@@ -29,6 +29,22 @@ public class PaymentMetrics {
     private final DistributionSummary fraudCallsPerPayment;
     private final DistributionSummary retriesPerPayment;
     private final DistributionSummary retryAmplificationFactor;
+    private final Counter idempotencyLookups;
+    private final Counter idempotencyLookupHits;
+    private final Counter idempotencyReservationsNew;
+    private final Counter idempotencyReservationConflicts;
+    private final Counter idempotencyReservationFailures;
+    private final Counter idempotencyCompletedReplays;
+    private final Counter idempotencyFingerprintConflicts;
+    private final Counter idempotencyInProgressEncounters;
+    private final Counter idempotencyFailedReservations;
+    private final Counter idempotencyStaleReservations;
+    private final Counter idempotencyDuplicateExecutions;
+    private final Counter idempotencyPreventedDuplicateExecutions;
+    private final Counter paymentRecordsCreated;
+    private final Timer idempotencyLookupLatency;
+    private final Timer idempotencyReservationLatency;
+    private final Timer idempotencyConcurrentWaitDuration;
     private final ConcurrentHashMap<String, Counter> requestCounters = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<ErrorCategory, Counter> errorCounters = new ConcurrentHashMap<>();
 
@@ -59,6 +75,54 @@ public class PaymentMetrics {
                 .register(registry);
         this.retryAmplificationFactor = DistributionSummary.builder("payment.retry.amplification.factor")
                 .description("Fraud calls divided by logical payment requests")
+                .register(registry);
+        this.idempotencyLookups = Counter.builder("payment.idempotency.lookups.total")
+                .description("Idempotency lookups performed")
+                .register(registry);
+        this.idempotencyLookupHits = Counter.builder("payment.idempotency.lookup.hits.total")
+                .description("Idempotency lookups that found an existing record")
+                .register(registry);
+        this.idempotencyReservationsNew = Counter.builder("payment.idempotency.reservations.new.total")
+                .description("New idempotency reservations created")
+                .register(registry);
+        this.idempotencyReservationConflicts = Counter.builder("payment.idempotency.reservations.conflicts.total")
+                .description("Idempotency reservation conflicts")
+                .register(registry);
+        this.idempotencyReservationFailures = Counter.builder("payment.idempotency.reservations.failures.total")
+                .description("Idempotency reservation failures")
+                .register(registry);
+        this.idempotencyCompletedReplays = Counter.builder("payment.idempotency.responses.completed_replays.total")
+                .description("Completed response replays")
+                .register(registry);
+        this.idempotencyFingerprintConflicts = Counter.builder("payment.idempotency.fingerprints.conflicts.total")
+                .description("Fingerprint conflicts")
+                .register(registry);
+        this.idempotencyInProgressEncounters = Counter.builder("payment.idempotency.in_progress.encounters.total")
+                .description("In-progress encounters")
+                .register(registry);
+        this.idempotencyFailedReservations = Counter.builder("payment.idempotency.failed.reservations.total")
+                .description("Failed idempotency reservations")
+                .register(registry);
+        this.idempotencyStaleReservations = Counter.builder("payment.idempotency.stale.reservations.total")
+                .description("Stale idempotency reservations")
+                .register(registry);
+        this.idempotencyDuplicateExecutions = Counter.builder("payment.idempotency.duplicate.executions.total")
+                .description("Duplicate executions observed")
+                .register(registry);
+        this.idempotencyPreventedDuplicateExecutions = Counter.builder("payment.idempotency.prevented.duplicate.executions.total")
+                .description("Prevented duplicate executions")
+                .register(registry);
+        this.paymentRecordsCreated = Counter.builder("payment.records.created.total")
+                .description("Persisted payment records created")
+                .register(registry);
+        this.idempotencyLookupLatency = Timer.builder("payment.idempotency.lookup.latency")
+                .description("Idempotency lookup latency")
+                .register(registry);
+        this.idempotencyReservationLatency = Timer.builder("payment.idempotency.reservation.latency")
+                .description("Atomic reservation latency")
+                .register(registry);
+        this.idempotencyConcurrentWaitDuration = Timer.builder("payment.idempotency.concurrent.wait.duration")
+                .description("Concurrent wait duration while waiting for ownership")
                 .register(registry);
 
         Gauge.builder("payment.requests.active", activeRequests, AtomicLong::get)
@@ -148,6 +212,70 @@ public class PaymentMetrics {
 
     public void recordFraudClientLatency(long elapsedMs) {
         fraudClientLatency.record(Duration.ofMillis(elapsedMs));
+    }
+
+    public void idempotencyLookup() {
+        idempotencyLookups.increment();
+    }
+
+    public void idempotencyLookupHit() {
+        idempotencyLookupHits.increment();
+    }
+
+    public void idempotencyReservationCreated() {
+        idempotencyReservationsNew.increment();
+    }
+
+    public void idempotencyReservationConflict() {
+        idempotencyReservationConflicts.increment();
+    }
+
+    public void idempotencyReservationFailure() {
+        idempotencyReservationFailures.increment();
+    }
+
+    public void idempotencyCompletedReplay() {
+        idempotencyCompletedReplays.increment();
+    }
+
+    public void idempotencyFingerprintConflict() {
+        idempotencyFingerprintConflicts.increment();
+    }
+
+    public void idempotencyInProgressEncounter() {
+        idempotencyInProgressEncounters.increment();
+    }
+
+    public void idempotencyFailedReservation() {
+        idempotencyFailedReservations.increment();
+    }
+
+    public void idempotencyStaleReservation() {
+        idempotencyStaleReservations.increment();
+    }
+
+    public void idempotencyDuplicateExecution() {
+        idempotencyDuplicateExecutions.increment();
+    }
+
+    public void idempotencyPreventedDuplicateExecution() {
+        idempotencyPreventedDuplicateExecutions.increment();
+    }
+
+    public void recordIdempotencyLookupLatency(long elapsedMs) {
+        idempotencyLookupLatency.record(Duration.ofMillis(elapsedMs));
+    }
+
+    public void recordIdempotencyReservationLatency(long elapsedMs) {
+        idempotencyReservationLatency.record(Duration.ofMillis(elapsedMs));
+    }
+
+    public void recordIdempotencyConcurrentWaitDuration(long elapsedMs) {
+        idempotencyConcurrentWaitDuration.record(Duration.ofMillis(elapsedMs));
+    }
+
+    public void paymentRecordCreated() {
+        paymentRecordsCreated.increment();
     }
 
     private String metricName(ErrorCategory category) {

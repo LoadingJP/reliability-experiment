@@ -1,5 +1,6 @@
 package com.jhabindra.research.paymentservice.config;
 
+import com.jhabindra.research.paymentservice.idempotency.IdempotencyMode;
 import com.jhabindra.research.paymentservice.model.AblationCell;
 import com.jhabindra.research.paymentservice.model.ResilienceMode;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig.SlidingWindowType;
@@ -19,6 +20,7 @@ public class PaymentServiceProperties {
     private Retry retry = new Retry();
     private CircuitBreaker circuitBreaker = new CircuitBreaker();
     private Bulkhead bulkhead = new Bulkhead();
+    private Idempotency idempotency = new Idempotency();
 
     public ResilienceMode getResilienceMode() {
         return resilienceMode;
@@ -74,6 +76,53 @@ public class PaymentServiceProperties {
 
     public void setBulkhead(Bulkhead bulkhead) {
         this.bulkhead = bulkhead;
+    }
+
+    public Idempotency getIdempotency() {
+        return idempotency;
+    }
+
+    public void setIdempotency(Idempotency idempotency) {
+        this.idempotency = idempotency;
+    }
+
+    public static class Idempotency {
+        private IdempotencyMode mode = IdempotencyMode.NONE;
+        private Duration staleAfter = Duration.ofMinutes(5);
+        private Duration inProgressWaitTimeout = Duration.ofSeconds(2);
+        private Duration inProgressPollInterval = Duration.ofMillis(25);
+
+        public IdempotencyMode getMode() {
+            return mode;
+        }
+
+        public void setMode(IdempotencyMode mode) {
+            this.mode = mode;
+        }
+
+        public Duration getStaleAfter() {
+            return staleAfter;
+        }
+
+        public void setStaleAfter(Duration staleAfter) {
+            this.staleAfter = staleAfter;
+        }
+
+        public Duration getInProgressWaitTimeout() {
+            return inProgressWaitTimeout;
+        }
+
+        public void setInProgressWaitTimeout(Duration inProgressWaitTimeout) {
+            this.inProgressWaitTimeout = inProgressWaitTimeout;
+        }
+
+        public Duration getInProgressPollInterval() {
+            return inProgressPollInterval;
+        }
+
+        public void setInProgressPollInterval(Duration inProgressPollInterval) {
+            this.inProgressPollInterval = inProgressPollInterval;
+        }
     }
 
     public static class Fraud {

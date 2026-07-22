@@ -7,6 +7,18 @@ server:
 spring:
   application:
     name: payment-service
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      retries: 0
+      properties:
+        spring.json.add.type.headers: false
+        max.block.ms: 1000
+        request.timeout.ms: 1000
+        delivery.timeout.ms: 3000
 
 payment:
   resilience-mode: BASELINE
@@ -44,6 +56,8 @@ payment:
   bulkhead:
     max-concurrent-calls: 25
     max-wait-duration: 0ms
+  events:
+    topic: payment-events
 
 management:
   endpoints:

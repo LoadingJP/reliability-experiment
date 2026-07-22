@@ -1,0 +1,58 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: event-consumer
+  datasource:
+    url: jdbc:h2:file:./data/event-consumer;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: event-consumer-group
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      max-poll-records: 1
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.jhabindra.research.eventcontract
+        spring.json.value.default.type: com.jhabindra.research.eventcontract.PaymentCompletedEvent
+    listener:
+      ack-mode: manual_immediate
+      auto-startup: true
+
+event:
+  consumer:
+    mode: IDEMPOTENT
+    fault-mode: NORMAL
+    topic: payment-events
+    processing-delay-ms: 0
+    intermittent-failure-rate: 0
+    fail-after-ledger-write-once: true
+    retry-backoff-ms: 250
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    enable:
+      kafka: true
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  level:
+    org.springframework.kafka: INFO

@@ -8,5 +8,7 @@ target/
 *.log
 *.tmp
 *.temp
+*.db
+data/
 hs_err_pid*
 replay_pid*

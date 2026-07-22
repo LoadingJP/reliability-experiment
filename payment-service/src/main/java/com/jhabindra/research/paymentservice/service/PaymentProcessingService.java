@@ -36,18 +36,21 @@ public class PaymentProcessingService {
     private final ResilienceComponents resilienceComponents;
     private final RetryFactory retryFactory;
     private final PaymentMetrics metrics;
+    private final PaymentEventPublisher paymentEventPublisher;
 
     public PaymentProcessingService(
             FraudClient fraudClient,
             PaymentRuntimeConfig runtimeConfig,
             ResilienceComponents resilienceComponents,
             RetryFactory retryFactory,
-            PaymentMetrics metrics) {
+            PaymentMetrics metrics,
+            PaymentEventPublisher paymentEventPublisher) {
         this.fraudClient = fraudClient;
         this.runtimeConfig = runtimeConfig;
         this.resilienceComponents = resilienceComponents;
         this.retryFactory = retryFactory;
         this.metrics = metrics;
+        this.paymentEventPublisher = paymentEventPublisher;
     }
 
     public PaymentResponse process(PaymentRequest request) {
@@ -96,6 +99,7 @@ public class PaymentProcessingService {
             }
             metrics.success();
             metrics.requestFinished(elapsedMs, fraudCalls, retries);
+            paymentEventPublisher.publish(paymentId, request);
             return response(paymentId, request, PaymentStatus.APPROVED, FraudDecision.APPROVE,
                     FinalOutcome.PAYMENT_APPROVED, elapsedMs, fraudCalls, retries, ErrorCategory.NONE, plan);
         } catch (CallNotPermittedException e) {

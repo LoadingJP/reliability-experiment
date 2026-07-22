@@ -64,6 +64,10 @@ class PaymentServiceIntegrationTest {
         registry.add("payment.circuit-breaker.permitted-number-of-calls-in-half-open-state", () -> "1");
         registry.add("payment.bulkhead.max-concurrent-calls", () -> "1");
         registry.add("payment.bulkhead.max-wait-duration", () -> "0ms");
+        registry.add("spring.kafka.producer.retries", () -> "0");
+        registry.add("spring.kafka.producer.properties.max.block.ms", () -> "50");
+        registry.add("spring.kafka.producer.properties.request.timeout.ms", () -> "100");
+        registry.add("spring.kafka.producer.properties.delivery.timeout.ms", () -> "500");
     }
 
     @AfterAll

@@ -11,6 +11,9 @@ experiments.
 - `event-contract`: shared `PaymentCompletedEvent` schema used by the producer
   and consumer to avoid incompatible event classes.
 - `event-consumer`: independent Kafka consumer JVM on port `8082`.
+- `experiment-runner`: Java 21 command-line orchestrator that configures
+  service modes, runs reproducible scenarios, and writes raw observations under
+  `results/<run-id>/`.
 
 ## Local Kafka
 
@@ -52,10 +55,21 @@ Invoke-RestMethod http://localhost:8080/actuator/health
 Invoke-RestMethod http://localhost:8082/actuator/health
 ```
 
+Experiment Runner:
+
+```powershell
+mvn -pl experiment-runner -am package
+java -jar experiment-runner/target/experiment-runner.jar --scenario baseline --run-id local-baseline-001
+```
+
+The runner writes raw request logs, metric snapshots, summaries, failures, and
+environment metadata. It does not generate research conclusions.
+
 ## Verification
 
 ```powershell
 mvn -pl event-consumer -am clean verify
+mvn -pl experiment-runner -am clean verify
 mvn clean verify
 ```
 

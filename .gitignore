@@ -1,4 +1,8 @@
 target/
+results/
+experiment-runner/results/
+data/
+*.log
 **/target/
 
 .idea/

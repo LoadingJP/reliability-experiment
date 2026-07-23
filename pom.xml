@@ -30,6 +30,7 @@
     <modules>
         <module>event-contract</module>
         <module>event-consumer</module>
+        <module>experiment-runner</module>
         <module>fraud-service</module>
         <module>payment-service</module>
     </modules>

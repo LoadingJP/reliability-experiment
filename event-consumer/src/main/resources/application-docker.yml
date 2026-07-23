@@ -1,0 +1,16 @@
+server:
+  port: ${SERVER_PORT:8082}
+
+spring:
+  application:
+    name: event-consumer
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:/var/lib/reliability/event-consumer/event-consumer;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+
+event:
+  consumer:
+    mode: ${EVENT_CONSUMER_MODE:IDEMPOTENT}
+    fault-mode: ${EVENT_CONSUMER_FAULT_MODE:NORMAL}
+    topic: ${EVENT_CONSUMER_TOPIC:payment-events}

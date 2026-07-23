@@ -1,8 +1,11 @@
+name: reliability-runtime
+
 services:
   kafka:
     image: confluentinc/cp-kafka:7.6.1
     container_name: reliability-kafka
     hostname: kafka
+    restart: unless-stopped
     ports:
       - "9092:9092"
     environment:
@@ -10,7 +13,7 @@ services:
       KAFKA_NODE_ID: "1"
       KAFKA_PROCESS_ROLES: "broker,controller"
       KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
-      KAFKA_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://kafka:29093"
+      KAFKA_LISTENERS: "PLAINTEXT://0.0.0.0:29092,PLAINTEXT_HOST://0.0.0.0:9092,CONTROLLER://0.0.0.0:29093"
       KAFKA_ADVERTISED_LISTENERS: "PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092"
       KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT,CONTROLLER:PLAINTEXT"
       KAFKA_INTER_BROKER_LISTENER_NAME: "PLAINTEXT"
@@ -35,6 +38,10 @@ services:
       timeout: 5s
       retries: 12
       start_period: 20s
+    mem_limit: 768m
+    cpus: "1.0"
+    networks:
+      - reliability-runtime
 
   kafka-init:
     image: confluentinc/cp-kafka:7.6.1
@@ -53,7 +60,96 @@ services:
         --replication-factor 1
         --config cleanup.policy=delete
         --config retention.ms=604800000
+        &&
+        kafka-topics --bootstrap-server kafka:29092
+        --describe --topic payment-events
     restart: "no"
+    mem_limit: 256m
+    cpus: "0.5"
+    networks:
+      - reliability-runtime
+
+  fraud-service:
+    build:
+      context: .
+      dockerfile: fraud-service/Dockerfile
+    image: reliability-runtime/fraud-service:local
+    container_name: reliability-fraud-service
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8081"
+    ports:
+      - "8081:8081"
+    mem_limit: 384m
+    cpus: "0.75"
+    networks:
+      - reliability-runtime
+
+  payment-service:
+    build:
+      context: .
+      dockerfile: payment-service/Dockerfile
+    image: reliability-runtime/payment-service:local
+    container_name: reliability-payment-service
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+      fraud-service:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8080"
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      PAYMENT_FRAUD_BASE_URL: http://fraud-service:8081
+      PAYMENT_EVENTS_TOPIC: payment-events
+      PAYMENT_EVENTS_ENABLED: "true"
+    ports:
+      - "8080:8080"
+    volumes:
+      - payment-service-data:/var/lib/reliability/payment-service
+    mem_limit: 512m
+    cpus: "1.0"
+    networks:
+      - reliability-runtime
+
+  event-consumer:
+    build:
+      context: .
+      dockerfile: event-consumer/Dockerfile
+    image: reliability-runtime/event-consumer:local
+    container_name: reliability-event-consumer
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      kafka-init:
+        condition: service_completed_successfully
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SERVER_PORT: "8082"
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+      EVENT_CONSUMER_TOPIC: payment-events
+      EVENT_CONSUMER_MODE: IDEMPOTENT
+      EVENT_CONSUMER_FAULT_MODE: NORMAL
+    ports:
+      - "8082:8082"
+    volumes:
+      - event-consumer-data:/var/lib/reliability/event-consumer
+    mem_limit: 512m
+    cpus: "1.0"
+    networks:
+      - reliability-runtime
 
 volumes:
   kafka-data:
+  payment-service-data:
+  event-consumer-data:
+
+networks:
+  reliability-runtime:
+    name: reliability-runtime
+    driver: bridge

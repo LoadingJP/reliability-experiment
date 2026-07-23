@@ -6,9 +6,16 @@ target/
 *.iml
 
 *.log
+logs/
 *.tmp
 *.temp
 *.db
+*.mv.db
+*.trace.db
 data/
+**/data/
+.env
+.env.*
+!.env.example
 hs_err_pid*
 replay_pid*

@@ -7,6 +7,18 @@ server:
 spring:
   application:
     name: payment-service
+  datasource:
+    url: jdbc:h2:file:./data/payment-service-db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
 
 payment:
   resilience-mode: BASELINE
@@ -44,6 +56,11 @@ payment:
   bulkhead:
     max-concurrent-calls: 25
     max-wait-duration: 0ms
+  idempotency:
+    mode: NONE
+    stale-after: 5m
+    in-progress-wait-timeout: 2s
+    in-progress-poll-interval: 25ms
 
 management:
   endpoints:

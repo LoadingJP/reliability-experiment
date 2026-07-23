@@ -12,6 +12,7 @@ import com.jhabindra.research.paymentservice.model.PaymentStatus;
 import com.jhabindra.research.paymentservice.persistence.IdempotencyRecord;
 import com.jhabindra.research.paymentservice.persistence.IdempotencyRepository;
 import com.jhabindra.research.paymentservice.persistence.PaymentRepository;
+import com.jhabindra.research.paymentservice.service.PaymentEventPublisher;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +36,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -73,9 +76,12 @@ class IdempotencyWorkflowIntegrationTest {
     @MockBean
     private FraudClient fraudClient;
 
+    @MockBean
+    private PaymentEventPublisher paymentEventPublisher;
+
     @BeforeEach
     void reset() {
-        org.mockito.Mockito.reset(fraudClient);
+        org.mockito.Mockito.reset(fraudClient, paymentEventPublisher);
         paymentRepository.deleteAll();
         idempotencyRepository.deleteAll();
         idempotencyRuntimeConfig.setMode(IdempotencyMode.NONE);
@@ -138,6 +144,7 @@ class IdempotencyWorkflowIntegrationTest {
         JsonNode secondBody = objectMapper.readTree(second.getResponse().getContentAsString());
         assertThat(firstBody.path("paymentId").asText()).isNotEqualTo(secondBody.path("paymentId").asText());
         assertThat(paymentRepository.count()).isEqualTo(2);
+        verify(paymentEventPublisher, times(2)).publish(any(String.class), any(PaymentRequest.class));
     }
 
     @Test
@@ -196,6 +203,7 @@ class IdempotencyWorkflowIntegrationTest {
         assertThat(replayBody.path("paymentId").asText()).isEqualTo(firstBody.path("paymentId").asText());
         assertThat(conflictBody.path("conflictReason").asText()).isEqualTo("PAYLOAD_MISMATCH");
         assertThat(paymentRepository.count()).isEqualTo(1);
+        verify(paymentEventPublisher, times(1)).publish(any(String.class), any(PaymentRequest.class));
     }
 
     @Test
@@ -264,6 +272,7 @@ class IdempotencyWorkflowIntegrationTest {
         assertThat(conflictCount.get()).isZero();
         assertThat(fraudCalls.get()).isEqualTo(1);
         assertThat(paymentRepository.count()).isEqualTo(1);
+        verify(paymentEventPublisher, times(1)).publish(any(String.class), any(PaymentRequest.class));
     }
 
     @Test
@@ -303,6 +312,7 @@ class IdempotencyWorkflowIntegrationTest {
         assertThat(replayBody.path("duplicate").asBoolean()).isTrue();
         assertThat(replayBody.path("paymentId").asText()).isEqualTo(firstBody.path("paymentId").asText());
         assertThat(paymentRepository.count()).isEqualTo(1);
+        verify(paymentEventPublisher, times(1)).publish(any(String.class), any(PaymentRequest.class));
     }
 
     @Test
@@ -384,6 +394,7 @@ class IdempotencyWorkflowIntegrationTest {
         assertThat(recoveredBody.path("paymentStatus").asText()).isEqualTo("APPROVED");
         assertThat(recoveredBody.path("duplicate").asBoolean()).isFalse();
         assertThat(paymentRepository.count()).isEqualTo(2);
+        verify(paymentEventPublisher, times(1)).publish(any(String.class), any(PaymentRequest.class));
     }
 
     @Test

@@ -64,6 +64,11 @@ class PaymentServiceIntegrationTest {
         registry.add("payment.circuit-breaker.permitted-number-of-calls-in-half-open-state", () -> "1");
         registry.add("payment.bulkhead.max-concurrent-calls", () -> "1");
         registry.add("payment.bulkhead.max-wait-duration", () -> "0ms");
+        registry.add("payment.events.enabled", () -> "false");
+        registry.add("spring.kafka.producer.retries", () -> "0");
+        registry.add("spring.kafka.producer.properties.max.block.ms", () -> "50");
+        registry.add("spring.kafka.producer.properties.request.timeout.ms", () -> "100");
+        registry.add("spring.kafka.producer.properties.delivery.timeout.ms", () -> "500");
     }
 
     @AfterAll
@@ -210,7 +215,7 @@ class PaymentServiceIntegrationTest {
         ExecutorService executor = Executors.newFixedThreadPool(2);
         try {
             Future<JsonNode> first = executor.submit(() -> payment("req-bulkhead-1"));
-            Thread.sleep(50);
+            waitForFraudCalls(1);
             JsonNode second = payment("req-bulkhead-2");
 
             assertThat(second.path("errorCategory").asText()).isEqualTo("BULKHEAD_REJECTED");
@@ -269,6 +274,14 @@ class PaymentServiceIntegrationTest {
             total += measurement.path("value").asDouble();
         }
         return total;
+    }
+
+    private void waitForFraudCalls(int expectedCalls) throws InterruptedException {
+        long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
+        while (FRAUD.calls() < expectedCalls && System.nanoTime() < deadlineNanos) {
+            Thread.sleep(10);
+        }
+        assertThat(FRAUD.calls()).isGreaterThanOrEqualTo(expectedCalls);
     }
 
     private HttpEntity<Map<String, Object>> requestEntity(String requestId) {

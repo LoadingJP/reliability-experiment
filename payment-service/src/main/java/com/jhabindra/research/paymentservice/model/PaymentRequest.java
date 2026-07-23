@@ -12,5 +12,16 @@ public record PaymentRequest(
         @NotBlank String accountId,
         @NotBlank String merchantId,
         @NotNull @Positive BigDecimal amount,
-        @NotBlank String currency) {
+        @NotBlank String currency,
+        String idempotencyKey) {
+
+    public PaymentRequest(
+            String requestId,
+            String runId,
+            String accountId,
+            String merchantId,
+            BigDecimal amount,
+            String currency) {
+        this(requestId, runId, accountId, merchantId, amount, currency, null);
+    }
 }

@@ -63,6 +63,7 @@ public class PaymentProcessingService {
     private final IdempotencyRepository idempotencyRepository;
     private final IdempotencyReservationService idempotencyReservationService;
     private final IdempotencyRuntimeConfig idempotencyRuntimeConfig;
+    private final PaymentEventPublisher paymentEventPublisher;
     private final ReentrantLock[] atomicLocks = createAtomicLocks();
 
     public PaymentProcessingService(
@@ -74,7 +75,8 @@ public class PaymentProcessingService {
             PaymentRepository paymentRepository,
             IdempotencyRepository idempotencyRepository,
             IdempotencyReservationService idempotencyReservationService,
-            IdempotencyRuntimeConfig idempotencyRuntimeConfig) {
+            IdempotencyRuntimeConfig idempotencyRuntimeConfig,
+            PaymentEventPublisher paymentEventPublisher) {
         this.fraudClient = fraudClient;
         this.runtimeConfig = runtimeConfig;
         this.resilienceComponents = resilienceComponents;
@@ -84,6 +86,7 @@ public class PaymentProcessingService {
         this.idempotencyRepository = idempotencyRepository;
         this.idempotencyReservationService = idempotencyReservationService;
         this.idempotencyRuntimeConfig = idempotencyRuntimeConfig;
+        this.paymentEventPublisher = paymentEventPublisher;
     }
 
     public ResponseEntity<PaymentResponse> process(PaymentRequest request, String idempotencyKey) {
@@ -100,6 +103,7 @@ public class PaymentProcessingService {
         if (mode == IdempotencyMode.NONE) {
             metrics.recordIdempotencyLookupLatency(elapsedMs(lookupStartNanos));
             PaymentResponse response = processPayment(request, normalizedKey, IdempotencyFingerprint.fingerprint(request));
+            publishIfApproved(response, request, normalizedKey);
             return ResponseEntity.ok(decorateResponse(response, mode, false, null, null));
         }
 
@@ -149,6 +153,7 @@ public class PaymentProcessingService {
         } catch (DataIntegrityViolationException e) {
             metrics.idempotencyDuplicateExecution();
         }
+        publishIfApproved(paymentResponse, request, idempotencyKey);
         metrics.recordIdempotencyLookupLatency(elapsedMs(lookupStartNanos));
         return ResponseEntity.ok(decorateResponse(paymentResponse, IdempotencyMode.NON_ATOMIC, false, terminalStatus.name(), null));
     }
@@ -228,6 +233,7 @@ public class PaymentProcessingService {
                 if (terminalStatus == IdempotencyStatus.FAILED) {
                     metrics.idempotencyFailedReservation();
                 }
+                publishIfApproved(response, request, idempotencyKey);
                 return ResponseEntity.ok(decorateResponse(response, IdempotencyMode.ATOMIC, false, terminalStatus.name(), null));
             }
             if (decision.type() == IdempotencyDecisionType.REPLAY) {
@@ -348,6 +354,31 @@ public class PaymentProcessingService {
         metrics.paymentRecordCreated();
 
         return response;
+    }
+
+    private void publishIfApproved(PaymentResponse response, PaymentRequest request, String idempotencyKey) {
+        if (response.paymentStatus() == PaymentStatus.APPROVED) {
+            paymentEventPublisher.publish(
+                    response.paymentId(),
+                    requestWithEffectiveIdempotencyKey(request, idempotencyKey));
+        }
+    }
+
+    private PaymentRequest requestWithEffectiveIdempotencyKey(PaymentRequest request, String idempotencyKey) {
+        String effectiveIdempotencyKey = StringUtils.hasText(idempotencyKey)
+                ? idempotencyKey.trim()
+                : request.idempotencyKey();
+        if (effectiveIdempotencyKey == null || effectiveIdempotencyKey.equals(request.idempotencyKey())) {
+            return request;
+        }
+        return new PaymentRequest(
+                request.requestId(),
+                request.runId(),
+                request.accountId(),
+                request.merchantId(),
+                request.amount(),
+                request.currency(),
+                effectiveIdempotencyKey);
     }
 
     private PaymentResponse failure(

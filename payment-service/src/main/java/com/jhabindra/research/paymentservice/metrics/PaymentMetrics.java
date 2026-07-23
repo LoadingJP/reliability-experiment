@@ -24,6 +24,8 @@ public class PaymentMetrics {
     private final AtomicLong activeRequests = new AtomicLong();
     private final Counter successfulPayments;
     private final Counter fraudRejections;
+    private final Counter paymentEventsPublished;
+    private final Counter paymentEventPublicationFailures;
     private final Timer paymentLatency;
     private final Timer fraudClientLatency;
     private final DistributionSummary fraudCallsPerPayment;
@@ -58,6 +60,12 @@ public class PaymentMetrics {
                 .register(registry);
         this.fraudRejections = Counter.builder("payment.requests.fraud_rejected.total")
                 .description("Payments rejected by a legitimate fraud decision")
+                .register(registry);
+        this.paymentEventsPublished = Counter.builder("payment.events.published.total")
+                .description("Payment completed events published to Kafka")
+                .register(registry);
+        this.paymentEventPublicationFailures = Counter.builder("payment.events.publication.failures.total")
+                .description("Payment completed events that failed to publish")
                 .register(registry);
         this.paymentLatency = Timer.builder("payment.latency")
                 .description("End-to-end payment request latency")
@@ -201,6 +209,14 @@ public class PaymentMetrics {
 
     public void fraudRejected() {
         fraudRejections.increment();
+    }
+
+    public void recordEventPublicationSuccess() {
+        paymentEventsPublished.increment();
+    }
+
+    public void recordEventPublicationFailure() {
+        paymentEventPublicationFailures.increment();
     }
 
     public void error(ErrorCategory category) {

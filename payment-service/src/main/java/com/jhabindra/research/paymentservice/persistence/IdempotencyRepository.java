@@ -20,4 +20,6 @@ public interface IdempotencyRepository extends JpaRepository<IdempotencyRecord, 
     Optional<IdempotencyRecord> findByIdempotencyKeyForUpdate(@Param("idempotencyKey") String idempotencyKey);
 
     boolean existsByIdempotencyKeyAndOwnerTokenAndStatus(String idempotencyKey, String ownerToken, IdempotencyStatus status);
+
+    long countByIdempotencyKey(String idempotencyKey);
 }

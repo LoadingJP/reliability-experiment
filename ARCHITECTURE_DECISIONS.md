@@ -320,6 +320,50 @@ Event Consumer metrics:
 The Experiment Runner should collect metrics from `/actuator/metrics` or
 `/actuator/prometheus` and preserve metric names.
 
+## Experiment Runner
+
+The `experiment-runner` module is a Java 21 command-line application, not a web
+service. It exists to orchestrate reproducible scenario execution and produce
+raw, auditable observations. It deliberately stops at descriptive summaries:
+future analysis code must perform any statistical testing, visualization, or
+paper-facing interpretation.
+
+The runner records:
+
+- `run-metadata.json`: run ID, timestamps, git branch/commit where available,
+  service info where available, and the effective YAML configuration.
+- `environment.json`: Java and OS metadata.
+- `requests.csv` and `requests.json`: every request response, latency,
+  idempotency key, payment ID, retry count, duplicate flag, error category, and
+  raw response body.
+- `metrics-before.json` and `metrics-after.json`: raw Actuator metric payloads
+  and service status snapshots per scenario.
+- `scenario-summary.csv` and `scenario-summary.json`: descriptive aggregate
+  counts and latency percentiles only.
+- `failures.json`: skipped scenarios, health/config failures, and interrupted
+  execution records.
+
+Runtime control contracts used by the runner:
+
+- Fraud Service: `GET|POST /admin/mode`, `GET|POST /admin/config`,
+  `POST /fraud/check`, and Actuator health/metrics/info.
+- Payment Service: `GET|POST /admin/resilience-mode`,
+  `GET|POST /admin/idempotency-mode`, `GET /admin/status`, `POST /payments`,
+  and Actuator health/metrics/info.
+- Event Consumer: `GET|POST /admin/mode`, `GET|POST /admin/fault-mode`,
+  `GET /admin/status`, and Actuator health/metrics/info.
+
+`GET /admin/status` was added to Payment Service to expose payment and
+idempotency row counts for audit snapshots. Event Consumer admin/status
+endpoints were added to expose runtime mode/fault control plus ledger and
+processed-event row counts. These endpoints do not alter payment processing,
+idempotency decisions, event persistence, offset acknowledgment, or metric
+semantics.
+
+Kafka redelivery scenarios remain Docker/runtime-dependent. If Docker-only
+scenarios are disabled or Kafka is not reachable at `localhost:9092`, the runner
+writes `SKIPPED` with a concrete reason instead of fabricating a result.
+
 ## Known Limitations
 
 - `NON_ATOMIC` HTTP idempotency and `NON_IDEMPOTENT` event consumption are
@@ -333,3 +377,5 @@ The Experiment Runner should collect metrics from `/actuator/metrics` or
 - Local Kafka uses a single broker and one-partition topic, so it does not
   demonstrate multi-broker availability or partition rebalancing behavior.
 - Embedded Kafka tests do not replace Docker/KRaft runtime verification.
+- The Experiment Runner records raw observations and descriptive summaries
+  only. It does not compute inferential statistics or research conclusions.

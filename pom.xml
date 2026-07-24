@@ -20,16 +20,11 @@
         for Payment Service, Fraud Service, and Event Consumer.
     </description>
 
-    <!--
-        Modules are added here only once they exist and have been built/tested.
-        Currently: fraud-service and payment-service. event-consumer will be
-        added in a subsequent checkpoint. Listing a module directory that
-        does not yet exist breaks Maven's reactor graph resolution even when
-        using -pl to build a single module.
-    -->
+    <!-- Keep each reactor module listed exactly once. -->
     <modules>
         <module>event-contract</module>
         <module>event-consumer</module>
+        <module>experiment-runner</module>
         <module>fraud-service</module>
         <module>payment-service</module>
     </modules>

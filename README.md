@@ -1,17 +1,22 @@
 # Reliability Experiment Services
 
 This repository contains the Maven reactor for the local reliability testbed:
-Fraud Service, Payment Service, shared event contract, and Event Consumer.
+Fraud Service, Payment Service, shared event contract, Event Consumer, and the
+Experiment Runner.
 
 It is an experimental runtime for local research. It is not a production-grade
 deployment template.
 
 ## Modules
 
-- `fraud-service`: Fraud Service on port `8081`.
-- `payment-service`: Payment Service on port `8080`.
-- `event-contract`: shared `PaymentCompletedEvent` schema.
-- `event-consumer`: Kafka consumer on port `8082`.
+- `fraud-service`: independent Fraud Service JVM on port `8081`.
+- `payment-service`: independent Payment Service JVM on port `8080`.
+- `event-contract`: shared `PaymentCompletedEvent` schema used by the producer
+  and consumer to avoid incompatible event classes.
+- `event-consumer`: independent Kafka consumer JVM on port `8082`.
+- `experiment-runner`: Java 21 command-line orchestrator that configures
+  service modes, runs reproducible scenarios, and writes raw observations under
+  `results/<run-id>/`.
 
 ## Prerequisites
 
@@ -129,6 +134,20 @@ Then verify:
 .\scripts\verify-runtime.ps1
 ```
 
+## Experiment Runner
+
+Build and run the command-line orchestrator from the repository root:
+
+```powershell
+mvn -pl experiment-runner -am package
+java -jar experiment-runner/target/experiment-runner.jar --scenario baseline --run-id local-baseline-001
+```
+
+The runner configures service modes, runs reproducible scenarios, and writes raw
+request logs, metric snapshots, summaries, failures, and environment metadata to
+`results/<run-id>/`. It does not generate research conclusions or fabricate
+missing results.
+
 ## Build And Test
 
 Run the full Maven validation without skipping tests:
@@ -181,12 +200,22 @@ Useful runtime controls:
 Invoke-RestMethod -Method Post "http://localhost:8081/admin/mode?mode=NORMAL"
 Invoke-RestMethod -Method Post "http://localhost:8080/admin/resilience-mode?mode=BASELINE"
 Invoke-RestMethod -Method Post "http://localhost:8080/admin/idempotency-mode?mode=ATOMIC"
+Invoke-RestMethod -Method Post "http://localhost:8082/admin/mode?mode=IDEMPOTENT"
+Invoke-RestMethod -Method Post "http://localhost:8082/admin/fault-mode?mode=NORMAL"
 ```
 
-Event Consumer mode and fault mode are startup configuration values:
+Event Consumer mode and fault mode can also be set as startup configuration
+values:
 
 ```powershell
 mvn -pl event-consumer spring-boot:run "-Dspring-boot.run.arguments=--event.consumer.mode=IDEMPOTENT --event.consumer.fault-mode=NORMAL"
+```
+
+Audit status endpoints:
+
+```powershell
+Invoke-RestMethod "http://localhost:8080/admin/status?runId=runtime-smoke"
+Invoke-RestMethod "http://localhost:8082/admin/status"
 ```
 
 ## Runtime Verification
@@ -198,12 +227,10 @@ mvn -pl event-consumer spring-boot:run "-Dspring-boot.run.arguments=--event.cons
 - Fraud, Payment, and Event Consumer health endpoints report `UP`.
 - Fraud mode can be set through its admin endpoint.
 - Payment resilience and idempotency modes can be set through admin endpoints.
+- Event Consumer mode and fault mode can be set through admin endpoints.
 - A payment is accepted by Payment Service.
 - Event Consumer metrics show the event was received.
 - Event Consumer metrics show a ledger effect was created.
-
-The Event Consumer has no admin endpoint for mode changes. Its mode and fault
-mode are configured through Spring properties or Compose environment variables.
 
 ## Persistent State
 
@@ -246,4 +273,6 @@ The Experiment Runner branch can treat these scripts as the runtime boundary:
   `/actuator/prometheus`.
 - Use `show-logs.ps1` on failure and `stop-all.ps1` at the end of a run.
 
-This branch does not implement the Experiment Runner or Python analysis.
+The `experiment-runner` module implements the Java orchestration boundary. Any
+future Python analysis should consume the generated raw CSV/JSON outputs rather
+than replacing them with inferred or fabricated observations.

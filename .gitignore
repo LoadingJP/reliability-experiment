@@ -1,18 +1,20 @@
 target/
+results/
+experiment-runner/results/
+data/
+*.log
 **/target/
 
 .idea/
 .vscode/
 *.iml
 
-*.log
 logs/
 *.tmp
 *.temp
 *.db
 *.mv.db
 *.trace.db
-data/
 **/data/
 .env
 .env.*

@@ -34,7 +34,20 @@ if ($idempotencyMode.currentIdempotencyMode -ne "ATOMIC") {
     throw "Payment Service did not switch to ATOMIC idempotency. Response: $($idempotencyMode | ConvertTo-Json -Depth 8)"
 }
 
-Write-Host "Event Consumer mode and fault mode are configured through Spring properties or Compose environment variables. No Event Consumer admin endpoint exists in this service contract."
+$consumerMode = Invoke-JsonPost -Url "$EventConsumerUrl/admin/mode?mode=IDEMPOTENT"
+if ($consumerMode.currentMode -ne "IDEMPOTENT") {
+    throw "Event Consumer did not switch to IDEMPOTENT. Response: $($consumerMode | ConvertTo-Json -Depth 8)"
+}
+
+$consumerFaultMode = Invoke-JsonPost -Url "$EventConsumerUrl/admin/fault-mode?mode=NORMAL"
+if ($consumerFaultMode.currentFaultMode -ne "NORMAL") {
+    throw "Event Consumer did not switch to NORMAL fault mode. Response: $($consumerFaultMode | ConvertTo-Json -Depth 8)"
+}
+
+$consumerStatus = Invoke-RestMethod -Uri "$EventConsumerUrl/admin/status" -TimeoutSec 5
+if ($null -eq $consumerStatus.currentMode -or $null -eq $consumerStatus.currentFaultMode) {
+    throw "Event Consumer status endpoint did not return current mode fields. Response: $($consumerStatus | ConvertTo-Json -Depth 8)"
+}
 
 Write-Step "Capturing Event Consumer metrics before payment"
 $eventsBefore = Get-ActuatorMetricValue -BaseUrl $EventConsumerUrl -MetricName "event.consumer.events.received.total"

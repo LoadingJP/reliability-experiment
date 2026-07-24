@@ -1,0 +1,17 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:file:/var/lib/reliability/payment-service/payment-service-db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:29092}
+
+payment:
+  fraud:
+    base-url: ${PAYMENT_FRAUD_BASE_URL:http://fraud-service:8081}
+  events:
+    enabled: ${PAYMENT_EVENTS_ENABLED:true}
+    topic: ${PAYMENT_EVENTS_TOPIC:payment-events}

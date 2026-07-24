@@ -1,0 +1,10 @@
+server:
+  port: 0
+
+fraud:
+  fault:
+    normal-latency-ms: 1
+    slow-latency-ms: 25
+    variable-latency-min-ms: 1
+    variable-latency-max-ms: 10
+    timeout-mode-latency-ms: 50

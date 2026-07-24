@@ -151,6 +151,56 @@ ZooKeeper, deterministic host port `9092`, and a named `kafka-data` volume.
 The local `payment-events` topic uses one partition, replication factor `1`,
 delete cleanup, and seven-day retention.
 
+## Local Runtime Infrastructure
+
+Docker Compose is the reproducible local orchestrator for complete testbed
+runs. It is deliberately scoped to a laptop-friendly runtime and is not a
+production deployment design.
+
+Compose starts:
+
+- Kafka in KRaft mode on host port `9092` and internal listener `kafka:29092`.
+- `kafka-init`, which creates `payment-events` and exits successfully.
+- Fraud Service on `8081`.
+- Payment Service on `8080`.
+- Event Consumer on `8082`.
+
+Health-based startup ordering is used where Docker Compose supports it:
+Payment Service waits for Kafka, topic initialization, and Fraud Service
+health. Event Consumer waits for Kafka and topic initialization. Fraud Service
+has no Kafka dependency.
+
+Service images are built from per-service Dockerfiles using root repository
+context and Maven reactor module selection. The Dockerfiles do not copy host
+`target/` directories. They build deterministic service artifacts inside the
+builder stage, copy the known final jar name into a Java 21 runtime image, run
+as a non-root user, include actuator-based health checks, avoid embedded
+credentials, and set bounded JVM container options.
+
+The Docker profile keeps container networking distinct from local Maven
+defaults:
+
+- Payment calls Fraud Service at `http://fraud-service:8081`.
+- Payment and Event Consumer use Kafka bootstrap server `kafka:29092`.
+- Host access to Kafka remains `localhost:9092`.
+- Payment H2 files live in the `payment-service-data` volume.
+- Event Consumer H2 files live in the `event-consumer-data` volume.
+
+Hybrid mode is intentionally supported: Kafka runs through Docker Compose while
+the three Java services run locally through Maven. In that mode the default
+application configuration continues to use `localhost` service URLs and
+separate local H2 paths under `./data`.
+
+Runtime verification is script-driven. Fraud and Payment expose admin endpoints
+for mode changes. Event Consumer does not expose an admin mutation endpoint;
+its mode and fault mode are process startup properties. Event reachability and
+ledger effects are therefore verified through existing actuator metrics:
+`event.consumer.events.received.total` and
+`event.consumer.ledger.effects.created.total`.
+
+Cleanup defaults preserve named Docker volumes. Deleting Kafka and H2 state is
+an explicit cleanup action, not part of normal shutdown.
+
 ## Event Consumer
 
 The Event Consumer supports two modes:

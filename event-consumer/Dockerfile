@@ -6,6 +6,7 @@ WORKDIR /workspace
 COPY pom.xml pom.xml
 COPY event-contract/pom.xml event-contract/pom.xml
 COPY event-consumer/pom.xml event-consumer/pom.xml
+COPY experiment-runner/pom.xml experiment-runner/pom.xml
 COPY fraud-service/pom.xml fraud-service/pom.xml
 COPY payment-service/pom.xml payment-service/pom.xml
 RUN mvn -B -pl event-consumer -am dependency:go-offline

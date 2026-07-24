@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "experimental-testbed-environment-template-v1",
+  "recordType": "template",
+  "instructions": "Copy this template for a real run and replace placeholders with observed values. Do not fabricate measurements.",
+  "repository": {
+    "remote": "<git remote url>",
+    "branch": "<branch name>",
+    "commit": "<full git commit hash>",
+    "workingTreeStatus": "<clean|dirty with explanation>"
+  },
+  "verification": {
+    "date": "<YYYY-MM-DD>",
+    "timeZone": "<IANA or local timezone>",
+    "operator": "<person or automation>",
+    "commandsRun": [
+      "<command 1>",
+      "<command 2>"
+    ],
+    "outcomeSummary": "<observed build/runtime outcome>"
+  },
+  "host": {
+    "operatingSystem": "<OS name and version>",
+    "architecture": "<architecture>",
+    "cpu": "<CPU model and logical/core counts>",
+    "totalMemoryBytes": "<observed total memory bytes>",
+    "availableMemoryBytes": "<observed available memory bytes at capture time>"
+  },
+  "toolchain": {
+    "javaVersion": "<java -version output summary>",
+    "mavenVersion": "<mvn -version output summary>",
+    "dockerVersion": "<docker --version output summary>",
+    "dockerComposeVersion": "<docker compose version output summary>"
+  },
+  "maven": {
+    "reactorModules": [
+      "reliability-experiment",
+      "event-contract",
+      "event-consumer",
+      "experiment-runner",
+      "fraud-service",
+      "payment-service"
+    ],
+    "verificationCommand": "mvn clean verify",
+    "testTotals": {
+      "tests": "<observed count>",
+      "failures": "<observed count>",
+      "errors": "<observed count>",
+      "skipped": "<observed count>"
+    }
+  },
+  "dockerRuntime": {
+    "composeProject": "reliability-runtime",
+    "services": [
+      {
+        "name": "kafka",
+        "hostPort": 9092,
+        "internalAddress": "kafka:29092"
+      },
+      {
+        "name": "fraud-service",
+        "hostPort": 8081,
+        "internalAddress": "fraud-service:8081"
+      },
+      {
+        "name": "payment-service",
+        "hostPort": 8080,
+        "internalAddress": "payment-service:8080"
+      },
+      {
+        "name": "event-consumer",
+        "hostPort": 8082,
+        "internalAddress": "event-consumer:8082"
+      }
+    ],
+    "kafkaTopic": {
+      "name": "payment-events",
+      "partitions": 1,
+      "replicationFactor": 1
+    }
+  },
+  "experimentRunner": {
+    "buildCommand": "mvn -pl experiment-runner -am package",
+    "runCommand": "java -jar experiment-runner/target/experiment-runner.jar --config experiment-runner/src/main/resources/experiment-runner.yml --scenario <scenario-id> --run-id <run-id> --output-dir results",
+    "resultsDirectory": "results/<run-id>"
+  },
+  "measurementPolicy": {
+    "sourceOfTruth": "Experiment Runner raw CSV/JSON outputs",
+    "mustNeverFabricate": true,
+    "mustNeverManuallyEditGeneratedMeasurements": true,
+    "notes": "<record missing measurements exactly as missing; do not backfill>"
+  },
+  "limitationsObserved": [
+    "<observed limitation or transient behavior>"
+  ]
+}

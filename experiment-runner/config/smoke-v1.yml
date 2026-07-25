@@ -1,0 +1,90 @@
+services:
+  fraud:
+    baseUrl: "http://localhost:8081"
+  payment:
+    baseUrl: "http://localhost:8080"
+  eventConsumer:
+    baseUrl: "http://localhost:8082"
+runner:
+  outputDirectory: "results"
+  requestCount: 6
+  concurrency: 1
+  iterations: 1
+  warmupCount: 1
+  healthTimeoutMillis: 30000
+  healthPollMillis: 500
+  requestTimeoutMillis: 10000
+  delayBetweenScenariosMillis: 250
+  dockerScenariosEnabled: true
+payload:
+  accountId: "acct-research-001"
+  merchantId: "merchant-research-001"
+  amount: 42.00
+  changedAmount: 43.00
+  currency: "USD"
+scenarios:
+  - scenarioId: "baseline-normal"
+    family: "BASELINE"
+    comparisonGroup: "healthy-baseline"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-slow-comparison"
+    fraudMode: "SLOW"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-slow-comparison"
+    fraudMode: "SLOW"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-slow-comparison"
+    fraudMode: "SLOW"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-atomic-concurrent"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-concurrency"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 6
+    concurrency: 6
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "kafka-redelivery-idempotent"
+    family: "KAFKA_REDELIVERY"
+    comparisonGroup: "kafka-redelivery"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "FAIL_AFTER_LEDGER_WRITE_BEFORE_OFFSET_COMMIT"
+    requestCount: 1
+    concurrency: 1
+    requiresEventConsumer: true
+    dockerOnly: true

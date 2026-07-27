@@ -1,0 +1,7 @@
+﻿"scenario_id","configured_in_smoke_v1_yml","present_in_run_metadata","present_in_requests","present_in_summary","classification","request_count","skip_reason"
+"baseline-normal","true","true","true","true","PASSED","6",""
+"fraud-slow-baseline","true","true","true","true","PASSED","6",""
+"fraud-slow-naive-retry","true","true","true","true","PASSED","6",""
+"fraud-slow-controlled","true","true","true","true","FAILED","6",""
+"idempotency-atomic-concurrent","true","true","true","true","PASSED","6",""
+"kafka-redelivery-idempotent","true","true","true","true","PASSED","1",""

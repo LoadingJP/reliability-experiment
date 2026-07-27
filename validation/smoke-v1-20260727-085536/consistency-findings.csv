@@ -1,0 +1,7 @@
+﻿"severity","category","file","row","field","message","expected","actual"
+"PASS","REQUEST_SET","requests.csv|requests.json"," ","","requests.csv and requests.json contain the same 31 request IDs","",""
+"PASS","REQUEST_FIELD","requests.csv|requests.json","","","Comparable request fields match: HTTP status, payment ID, duplicate flag, latency, timestamps, modes, and identifiers","",""
+"PASS","SUMMARY_SET","scenario-summary.csv|scenario-summary.json","","","scenario-summary.csv and scenario-summary.json contain the same 6 scenarios","",""
+"PASS","SUMMARY_FIELD","scenario-summary.csv|scenario-summary.json","","","Comparable summary fields match across CSV and JSON","",""
+"PASS","RAW_TO_SUMMARY","requests.json|scenario-summary.json","","","Request-derived summary counts, latencies, duplicate counts, and conflict counts match scenario summaries; metric-derived fields are preserved but not recomputed from request rows","",""
+"PASS","SCENARIO_COVERAGE","smoke-v1.yml|scenario-summary.json","","","Every scenario configured in smoke-v1.yml appears in the summary results","",""

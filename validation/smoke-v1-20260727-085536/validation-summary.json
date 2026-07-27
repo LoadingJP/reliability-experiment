@@ -1,0 +1,127 @@
+﻿{
+    "runId":  "smoke-v1-20260727-085536",
+    "datasetPath":  "C:\\Users\\13462\\EB2 NIW MICROSERVICES\\research-data\\smoke-v1\\smoke-v1-20260727-085536",
+    "validationReportDirectory":  "C:\\Users\\13462\\EB2 NIW MICROSERVICES\\reliability-data-validation\\validation\\smoke-v1-20260727-085536",
+    "checksumManifest":  "C:\\Users\\13462\\EB2 NIW MICROSERVICES\\research-data\\smoke-v1\\smoke-v1-20260727-085536.sha256",
+    "rawDatasetPolicy":  "READ_ONLY; validation did not modify raw CSV or JSON files",
+    "files":  [
+                  {
+                      "file":  "run-metadata.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  5078
+                  },
+                  {
+                      "file":  "environment.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  476
+                  },
+                  {
+                      "file":  "requests.csv",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  10636
+                  },
+                  {
+                      "file":  "requests.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  51117
+                  },
+                  {
+                      "file":  "metrics-before.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  1579226
+                  },
+                  {
+                      "file":  "metrics-after.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  1579925
+                  },
+                  {
+                      "file":  "scenario-summary.csv",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  1148
+                  },
+                  {
+                      "file":  "scenario-summary.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  3968
+                  },
+                  {
+                      "file":  "failures.json",
+                      "classification":  "PRESENT_NONEMPTY",
+                      "bytes":  375
+                  }
+              ],
+    "jsonValidation":  {
+                           "run-metadata.json":  {
+                                                     "utf8":  true,
+                                                     "parse":  true,
+                                                     "duplicate_keys":  0,
+                                                     "expected_fields":  true
+                                                 },
+                           "environment.json":  {
+                                                    "utf8":  true,
+                                                    "parse":  true,
+                                                    "duplicate_keys":  0,
+                                                    "expected_fields":  true
+                                                },
+                           "requests.json":  {
+                                                 "utf8":  true,
+                                                 "parse":  true,
+                                                 "duplicate_keys":  0,
+                                                 "expected_fields":  true
+                                             },
+                           "metrics-before.json":  {
+                                                       "utf8":  true,
+                                                       "parse":  true,
+                                                       "duplicate_keys":  0,
+                                                       "expected_fields":  true
+                                                   },
+                           "metrics-after.json":  {
+                                                      "utf8":  true,
+                                                      "parse":  true,
+                                                      "duplicate_keys":  0,
+                                                      "expected_fields":  true
+                                                  },
+                           "scenario-summary.json":  {
+                                                         "utf8":  true,
+                                                         "parse":  true,
+                                                         "duplicate_keys":  0,
+                                                         "expected_fields":  true
+                                                     },
+                           "failures.json":  {
+                                                 "utf8":  true,
+                                                 "parse":  true,
+                                                 "duplicate_keys":  0,
+                                                 "expected_fields":  true
+                                             }
+                       },
+    "csvValidation":  {
+                          "requests.csv":  {
+                                               "header":  true,
+                                               "row_lengths":  true,
+                                               "rows":  31
+                                           },
+                          "scenario-summary.csv":  {
+                                                       "header":  true,
+                                                       "row_lengths":  true,
+                                                       "rows":  6
+                                                   }
+                      },
+    "requestCount":  31,
+    "scenarioCount":  6,
+    "scenarioStatusCounts":  {
+                                 "PASSED":  5,
+                                 "FAILED":  1,
+                                 "SKIPPED":  0,
+                                 "MISSING":  0
+                             },
+    "configuredScenarioCount":  6,
+    "protocolSmokeScenarioCountDeclared":  6,
+    "schemaErrorCount":  0,
+    "consistencyErrorCount":  0,
+    "identifierErrorCount":  0,
+    "temporalErrorCount":  0,
+    "missingDataErrorCount":  0,
+    "recommendation":  "ACCEPT_WITH_WARNINGS",
+    "recommendationJustification":  "The dataset is complete, parseable, internally consistent, and preserves failure details, but it contains one or more non-PASSED scenario statuses that should be reviewed before treating the smoke gate as clean."
+}

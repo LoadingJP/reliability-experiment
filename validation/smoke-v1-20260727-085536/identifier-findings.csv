@@ -1,0 +1,8 @@
+﻿"severity","category","file","row","field","message","expected","actual"
+"PASS","RUN_ID","all","","","Run ID is consistent across metadata, requests, summaries, metrics, and failures: smoke-v1-20260727-085536","",""
+"PASS","SCENARIO_ID","all","","","Scenario IDs in result files match configured smoke scenarios","",""
+"PASS","REQUEST_ID","requests.json","","","All 31 request IDs are unique","",""
+"PASS","EVENT_ID","requests.json","","","Event IDs are consistent with payment IDs","",""
+"PASS","IDEMPOTENCY_KEY","requests.json","","","Idempotency-key behavior matches configured strategies","",""
+"PASS","ITERATION","requests.json","","","All request rows use iteration 1 with contiguous zero-based request indexes per scenario","",""
+"INFO","PAYMENT_ID","requests.json","","paymentId","Duplicate payment IDs observed where duplicate responses are expected","","pay-67ca3b58-b05f-4e4e-b240-3d6490375d63:6"

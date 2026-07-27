@@ -1,0 +1,5 @@
+﻿"severity","category","file","row","field","message","expected","actual"
+"PASS","NULL_NOT_ZERO","requests.csv|requests.json","","","JSON nulls are preserved in comparable CSV fields; JSON null count by file: environment.json=0; failures.json=2; metrics-after.json=0; metrics-before.json=0; requests.json=162; run-metadata.json=0; scenario-summary.json=6","",""
+"PASS","SKIP_REASON","scenario-summary.json","","","No skipped scenarios are present; skipped-reason rule is not triggered","",""
+"PASS","FAILURE_INFO","failures.json","","","All 1 failure records retain phase, type, message, timestamp, and scenario ID","",""
+"PASS","METRICS","metrics-before.json|metrics-after.json","","","No metric collection error placeholders detected; validation did not synthesize unavailable metric values","",""

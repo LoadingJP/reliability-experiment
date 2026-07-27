@@ -1,0 +1,55 @@
+Environment capture
+CapturedAt: 2026-07-27T09:06:28.3210814-05:00
+
+Java:
+openjdk version "21.0.1" 2023-10-17
+OpenJDK Runtime Environment (build 21.0.1+12-29)
+OpenJDK 64-Bit Server VM (build 21.0.1+12-29, mixed mode, sharing)
+
+Maven:
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\Program Files\apache-maven-3.9.16
+Java version: 21.0.1, vendor: Oracle Corporation, runtime: C:\Program Files\jdk-21.0.1
+Default locale: en_US, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+
+Docker:
+Docker version 29.2.0, build 0b9d198
+Docker Compose version v5.0.2
+
+Host OS / CPU / memory:
+{
+    "Manufacturer":  "LENOVO",
+    "Model":  "81F5",
+    "NumberOfLogicalProcessors":  8,
+    "TotalPhysicalMemory":  8490553344
+}
+{
+    "Caption":  "Microsoft Windows 11 Home",
+    "Version":  "10.0.26200",
+    "OSArchitecture":  "64-bit",
+    "FreePhysicalMemory":  1455760,
+    "TotalVisibleMemorySize":  8291556
+}
+
+Docker info summary:
+ServerVersion=29.2.0; OperatingSystem=Docker Desktop; OSType=linux; Architecture=x86_64; CPUs=8; TotalMemory=4056117248
+
+Active/local Docker images recorded after run:
+REPOSITORY                            TAG       IMAGE ID       CREATED         SIZE
+reliability-runtime/payment-service   local     cc433556b5a8   2 days ago      549MB
+reliability-runtime/event-consumer    local     8a7d29debfd6   2 days ago      545MB
+reliability-runtime/fraud-service     local     537ba64f4a00   2 days ago      454MB
+order-service-app                     1.0       268c219cf2ad   5 months ago    461MB
+eclipse-temurin                       17-jre    a11f11b70094   6 months ago    375MB
+gcr.io/k8s-minikube/kicbase           v0.0.48   41454ef774d0   10 months ago   1.84GB
+gcr.io/k8s-minikube/kicbase           <none>    7171c97a5162   10 months ago   1.84GB
+quay.io/keycloak/keycloak             24.0.3    4d6f22991266   2 years ago     731MB
+confluentinc/cp-kafka                 7.6.1     620734d9fc0b   2 years ago     1.3GB
+
+Service container IDs captured before cleanup:
+event-consumer 9e44349a40f11801e5605b27d8b0332aa110baea9ff7ba1497f8ed42f629238d reliability-runtime/event-consumer:local
+fraud-service 7620de42a802e375b4d30a7e446154598806c56b8854c0f4a8467f2248168341 reliability-runtime/fraud-service:local
+kafka 686c58faaa26f85ddfe338e76d1e88afdb425683d83ec971df836a46f86cd90c confluentinc/cp-kafka:7.6.1
+payment-service 2b1105ae2c039cb32f81c459acac94dd66480ab5309a53bf43483587ae08c173 reliability-runtime/payment-service:local
+kafka-init unavailable after cleanup; ID was not captured before docker compose down removed the init container.

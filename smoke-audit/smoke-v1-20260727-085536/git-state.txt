@@ -1,0 +1,25 @@
+Repository state audit
+CapturedAt: 2026-07-27T09:06:14.1015118-05:00
+Repository: C:\Users\13462\EB2 NIW MICROSERVICES\reliability-smoke
+
+Initial pre-audit git status observed before audit/result creation:
+## feature/smoke-execution...origin/feature/research-v1
+
+Current git status:
+## feature/smoke-execution...origin/feature/research-v1
+?? smoke-audit/
+
+HEAD:
+7ed94511a48a4e63aa52da8536ba9356c642fb1c
+
+Branch:
+feature/smoke-execution
+
+Recent commits:
+7ed9451 (HEAD -> feature/smoke-execution, origin/feature/research-v1, feature/smoke-data-validation, feature/research-v1) Merge branch 'feature/experiment-protocol' into feature/research-v1
+bc37068 Merge branch 'feature/research-freeze' into feature/research-v1
+87d105f (origin/feature/experiment-protocol, feature/experiment-protocol) docs: define versioned reliability experiment protocol
+
+Raw results ignore policy:
+.gitignore:2:results/	"results\\smoke-v1-20260727-085536\\requests.csv"
+.gitignore:3:experiment-runner/results/	"experiment-runner\\results\\smoke-v1-20260727-085536\\requests.csv"

@@ -1,0 +1,1 @@
+java -jar experiment-runner/target/experiment-runner.jar --config experiment-runner/config/smoke-v1.yml --run-id smoke-v1-20260727-085536 --output-dir results

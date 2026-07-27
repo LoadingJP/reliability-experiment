@@ -1,0 +1,69 @@
+{
+  "originalSmokeRunId": "smoke-v1-20260727-085536",
+  "originalFailure": {
+    "scenarioId": "fraud-slow-controlled",
+    "scenarioStatus": "FAILED",
+    "errorType": "IllegalStateException",
+    "errorMessage": "Ledger entry for evt-pay-07725558-482b-45e4-b3f2-c260e2c51ebb was not observed before timeout"
+  },
+  "configuredScenario": {
+    "fraudMode": "SLOW",
+    "resilienceMode": "CONTROLLED",
+    "idempotencyMode": "NONE",
+    "consumerMode": "IDEMPOTENT",
+    "consumerFaultMode": "NORMAL",
+    "requestCount": 6,
+    "concurrency": 1,
+    "iterations": 1,
+    "warmupCount": 1,
+    "healthTimeoutMillis": 30000,
+    "healthPollMillis": 500,
+    "requestTimeoutMillis": 10000
+  },
+  "preFixReproduction": {
+    "runId": "investigation-fraud-slow-controlled-20260727-135320-prefix",
+    "outputDirectory": "results/investigation/investigation-fraud-slow-controlled-20260727-135320-prefix",
+    "scenarioSelectionUsed": true,
+    "reproduced": true,
+    "scenarioStatus": "FAILED",
+    "failureMessage": "Ledger entry for evt-pay-7159709c-46dd-4a04-9380-6d9738d25a5d was not observed before timeout",
+    "requestCount": 6,
+    "successfulRequests": 0,
+    "failedRequests": 6,
+    "errorTypes": {
+      "CIRCUIT_OPEN": 6
+    }
+  },
+  "postFixRerun": {
+    "runId": "investigation-fraud-slow-controlled-20260727-141225-postfix",
+    "outputDirectory": "results/investigation/investigation-fraud-slow-controlled-20260727-141225-postfix",
+    "scenarioStatus": "PASSED",
+    "failureRecords": 0,
+    "requestCount": 6,
+    "successfulRequests": 0,
+    "failedRequests": 6,
+    "errorTypes": {
+      "CIRCUIT_OPEN": 6
+    },
+    "observedFraudCalls": 2,
+    "retryAmplificationFactor": 0.3333333333333333,
+    "ledgerEntries": 0
+  },
+  "classification": "EXPERIMENT_RUNNER_DEFECT",
+  "defectExists": true,
+  "fixMade": true,
+  "filesChanged": [
+    "experiment-runner/src/main/java/com/jhabindra/research/experimentrunner/core/ExperimentRunner.java",
+    "experiment-runner/src/test/java/com/jhabindra/research/experimentrunner/core/ExperimentRunnerTest.java",
+    "investigation/fraud-slow-controlled/FAILURE_INVESTIGATION_REPORT.md",
+    "investigation/fraud-slow-controlled/reproduction-summary.json",
+    "investigation/fraud-slow-controlled/evidence-table.csv",
+    "investigation/fraud-slow-controlled/exact-command.txt",
+    "investigation/fraud-slow-controlled/git-state.txt",
+    "investigation/fraud-slow-controlled/docker-compose-ps.txt",
+    "investigation/fraud-slow-controlled/relevant-log-excerpts.txt",
+    "investigation/fraud-slow-controlled/checksums.sha256"
+  ],
+  "rawDatasetCopiedIntoGit": false,
+  "recommendation": "PROCEED_TO_PILOT_WITH_DOCUMENTED_LIMITATION"
+}

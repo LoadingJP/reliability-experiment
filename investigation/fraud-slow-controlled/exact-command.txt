@@ -1,0 +1,44 @@
+Repository:
+C:\Users\13462\EB2 NIW MICROSERVICES\reliability-failure-investigation
+
+Initial requested verification commands:
+Get-Location
+git status --short --branch
+git log -3 --oneline --decorate
+git remote -v
+java -version
+mvn -version
+docker --version
+docker compose version
+docker info
+
+Docker note:
+The initial docker commands failed because docker was not on PATH in the PowerShell environment. The documented Docker CLI directory was then prepended for Docker commands:
+$env:Path='C:\Program Files\Docker\Docker\resources\bin;' + $env:Path
+
+Pre-fix runner build:
+mvn -pl experiment-runner -am package -DskipTests
+
+Pre-fix clean runtime:
+docker compose down -v
+docker compose up -d
+docker compose ps
+.\scripts\verify-runtime.ps1
+
+Pre-fix targeted reproduction:
+java -jar experiment-runner\target\experiment-runner.jar --config experiment-runner\config\smoke-v1.yml --scenario fraud-slow-controlled --run-id investigation-fraud-slow-controlled-20260727-135320-prefix --output-dir results\investigation
+
+Post-fix validation:
+mvn -pl experiment-runner -am clean verify
+mvn clean verify
+git diff --check
+git grep conflict-marker scan across the repository
+
+Post-fix clean runtime:
+docker compose down -v
+docker compose up -d
+docker compose ps
+.\scripts\verify-runtime.ps1
+
+Post-fix targeted rerun:
+java -jar experiment-runner\target\experiment-runner.jar --config experiment-runner\config\smoke-v1.yml --scenario fraud-slow-controlled --run-id investigation-fraud-slow-controlled-20260727-141225-postfix --output-dir results\investigation

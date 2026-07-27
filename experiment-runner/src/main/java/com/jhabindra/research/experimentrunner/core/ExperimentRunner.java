@@ -132,11 +132,7 @@ public class ExperimentRunner {
             for (int iteration = 1; iteration <= scenario.getIterations(); iteration++) {
                 scenarioObservations.addAll(workloadExecutor.execute(runId, scenario, iteration, scenario.getRequestCount()));
             }
-            String eventId = scenarioObservations.stream()
-                    .map(RequestObservation::eventId)
-                    .filter(Objects::nonNull)
-                    .findFirst()
-                    .orElse(null);
+            String eventId = firstSuccessfulEventId(scenarioObservations);
             if (scenario.isRequiresEventConsumer() && eventId != null) {
                 waitForLedgerObservation(eventId);
             }
@@ -192,6 +188,16 @@ public class ExperimentRunner {
         if (scenario.isRequiresEventConsumer()) {
             healthGate.waitForHealthy("Event Consumer", eventConsumerActuator);
         }
+    }
+
+    static String firstSuccessfulEventId(List<RequestObservation> observations) {
+        return observations.stream()
+                .filter(RequestObservation::success)
+                .map(RequestObservation::eventId)
+                .filter(Objects::nonNull)
+                .filter(eventId -> !eventId.isBlank())
+                .findFirst()
+                .orElse(null);
     }
 
     private void configureServices(ScenarioDefinition scenario) {

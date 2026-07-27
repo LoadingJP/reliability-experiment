@@ -1,0 +1,23 @@
+Captured before final commit.
+
+Get-Location:
+C:\Users\13462\EB2 NIW MICROSERVICES\reliability-failure-investigation
+
+git status --short --branch:
+## feature/smoke-failure-investigation...origin/feature/research-v1
+ M experiment-runner/src/main/java/com/jhabindra/research/experimentrunner/core/ExperimentRunner.java
+?? experiment-runner/src/test/java/com/jhabindra/research/experimentrunner/core/
+?? investigation/
+
+git log -3 --oneline --decorate:
+7ed9451 (HEAD -> feature/smoke-failure-investigation, origin/feature/research-v1, feature/research-v1, feature/pilot-execution) Merge branch 'feature/experiment-protocol' into feature/research-v1
+bc37068 Merge branch 'feature/research-freeze' into feature/research-v1
+87d105f (origin/feature/experiment-protocol, feature/experiment-protocol) docs: define versioned reliability experiment protocol
+
+git remote -v:
+origin	https://github.com/LoadingJP/reliability-experiment.git (fetch)
+origin	https://github.com/LoadingJP/reliability-experiment.git (push)
+
+git diff --stat:
+ .../research/experimentrunner/core/ExperimentRunner.java | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)

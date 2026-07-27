@@ -1,0 +1,40 @@
+Original failure record:
+[ {
+  "runId" : "smoke-v1-20260727-085536",
+  "scenarioId" : "fraud-slow-controlled",
+  "phase" : "scenario",
+  "errorType" : "IllegalStateException",
+  "errorMessage" : "Ledger entry for evt-pay-07725558-482b-45e4-b3f2-c260e2c51ebb was not observed before timeout"
+} ]
+
+Pre-fix targeted reproduction failure:
+[ {
+  "runId" : "investigation-fraud-slow-controlled-20260727-135320-prefix",
+  "scenarioId" : "fraud-slow-controlled",
+  "phase" : "scenario",
+  "errorType" : "IllegalStateException",
+  "errorMessage" : "Ledger entry for evt-pay-7159709c-46dd-4a04-9380-6d9738d25a5d was not observed before timeout"
+} ]
+
+Post-fix targeted rerun failure file:
+[ ]
+
+Payment Service event publication rule:
+PaymentProcessingService.publishIfApproved publishes only when response.paymentStatus() == PaymentStatus.APPROVED.
+
+Post-fix targeted rerun summary:
+scenarioStatus=PASSED
+successfulRequests=0
+failedRequests=6
+errorType=CIRCUIT_OPEN for all 6 requests
+paymentStatus=FAILED for all 6 requests
+finalOutcome=RESILIENCE_REJECTED for all 6 requests
+
+Runtime warm-up log excerpt observed during verify-runtime:
+Payment event publication failed before send for eventId=evt-pay-5ad5c295-23bc-4c5a-9e82-71e8d4f60d72
+Caused by: org.apache.kafka.common.errors.TimeoutException: Topic payment-events not present in metadata after 1000 ms.
+Producer metadata warmed immediately after:
+[Producer clientId=payment-service-producer-1] Cluster ID: MkU3OEVBNTcwNTJENDM2Qg
+
+Warmed verification result:
+Runtime smoke verification completed successfully.

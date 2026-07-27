@@ -4,6 +4,7 @@ public class ScenarioDefinition {
 
     private String scenarioId;
     private ScenarioFamily family = ScenarioFamily.BASELINE;
+    private String comparisonGroup;
     private String fraudMode = "NORMAL";
     private String resilienceMode = "BASELINE";
     private String idempotencyMode = "NONE";
@@ -54,6 +55,14 @@ public class ScenarioDefinition {
 
     public void setFamily(ScenarioFamily family) {
         this.family = family;
+    }
+
+    public String getComparisonGroup() {
+        return comparisonGroup;
+    }
+
+    public void setComparisonGroup(String comparisonGroup) {
+        this.comparisonGroup = comparisonGroup;
     }
 
     public String getFraudMode() {

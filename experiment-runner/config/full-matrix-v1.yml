@@ -1,0 +1,504 @@
+services:
+  fraud:
+    baseUrl: "http://localhost:8081"
+  payment:
+    baseUrl: "http://localhost:8080"
+  eventConsumer:
+    baseUrl: "http://localhost:8082"
+runner:
+  outputDirectory: "results"
+  requestCount: 100
+  concurrency: 10
+  iterations: 5
+  warmupCount: 10
+  healthTimeoutMillis: 30000
+  healthPollMillis: 500
+  requestTimeoutMillis: 10000
+  delayBetweenScenariosMillis: 1000
+  dockerScenariosEnabled: true
+payload:
+  accountId: "acct-research-001"
+  merchantId: "merchant-research-001"
+  amount: 42.00
+  changedAmount: 43.00
+  currency: "USD"
+scenarios:
+  - scenarioId: "baseline-normal"
+    family: "BASELINE"
+    comparisonGroup: "healthy-resilience-overhead"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "normal-naive-retry"
+    family: "BASELINE"
+    comparisonGroup: "healthy-resilience-overhead"
+    fraudMode: "NORMAL"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "normal-controlled"
+    family: "BASELINE"
+    comparisonGroup: "healthy-resilience-overhead"
+    fraudMode: "NORMAL"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "normal-coordinated"
+    family: "BASELINE"
+    comparisonGroup: "healthy-resilience-overhead"
+    fraudMode: "NORMAL"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-slow-resilience"
+    fraudMode: "SLOW"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-slow-resilience"
+    fraudMode: "SLOW"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-slow-resilience"
+    fraudMode: "SLOW"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-slow-coordinated"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-slow-resilience"
+    fraudMode: "SLOW"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-variable-latency-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-variable-latency-resilience"
+    fraudMode: "VARIABLE_LATENCY"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-variable-latency-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-variable-latency-resilience"
+    fraudMode: "VARIABLE_LATENCY"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-variable-latency-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-variable-latency-resilience"
+    fraudMode: "VARIABLE_LATENCY"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-variable-latency-coordinated"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-variable-latency-resilience"
+    fraudMode: "VARIABLE_LATENCY"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-intermittent-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-intermittent-resilience"
+    fraudMode: "INTERMITTENT_FAILURE"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-intermittent-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-intermittent-resilience"
+    fraudMode: "INTERMITTENT_FAILURE"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-intermittent-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-intermittent-resilience"
+    fraudMode: "INTERMITTENT_FAILURE"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-intermittent-coordinated"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-intermittent-resilience"
+    fraudMode: "INTERMITTENT_FAILURE"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-http-error-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-http-error-resilience"
+    fraudMode: "HTTP_ERROR"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-http-error-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-http-error-resilience"
+    fraudMode: "HTTP_ERROR"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-http-error-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-http-error-resilience"
+    fraudMode: "HTTP_ERROR"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-http-error-coordinated"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-http-error-resilience"
+    fraudMode: "HTTP_ERROR"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-timeout-baseline"
+    family: "FRAUD_FAULT"
+    comparisonGroup: "fraud-timeout-resilience"
+    fraudMode: "TIMEOUT"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-timeout-naive-retry"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-timeout-resilience"
+    fraudMode: "TIMEOUT"
+    resilienceMode: "NAIVE_RETRY"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-timeout-controlled"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-timeout-resilience"
+    fraudMode: "TIMEOUT"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "fraud-timeout-coordinated"
+    family: "RETRY_AMPLIFICATION"
+    comparisonGroup: "fraud-timeout-resilience"
+    fraudMode: "TIMEOUT"
+    resilienceMode: "COORDINATED"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-none-sequential"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-sequential"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-non-atomic-sequential"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-sequential"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NON_ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-atomic-sequential"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-sequential"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-none-concurrent"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-concurrency"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 60
+    concurrency: 30
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-non-atomic-concurrent"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-concurrency"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NON_ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 60
+    concurrency: 30
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-atomic-concurrent"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-concurrency"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 60
+    concurrency: 30
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-none-changed-payload"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-payload-conflict"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    changedPayloadDuplicate: true
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-non-atomic-changed-payload"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-payload-conflict"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NON_ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    changedPayloadDuplicate: true
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-atomic-changed-payload"
+    family: "HTTP_IDEMPOTENCY"
+    comparisonGroup: "http-idempotency-payload-conflict"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 2
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    changedPayloadDuplicate: true
+    requiresEventConsumer: true
+
+  - scenarioId: "idempotency-none-restart-replay"
+    family: "HTTP_IDEMPOTENCY_RESTART_REPLAY"
+    comparisonGroup: "http-idempotency-restart-replay"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 1
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+    requiresExternalRestart: true
+
+  - scenarioId: "idempotency-non-atomic-restart-replay"
+    family: "HTTP_IDEMPOTENCY_RESTART_REPLAY"
+    comparisonGroup: "http-idempotency-restart-replay"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NON_ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 1
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+    requiresExternalRestart: true
+
+  - scenarioId: "idempotency-atomic-restart-replay"
+    family: "HTTP_IDEMPOTENCY_RESTART_REPLAY"
+    comparisonGroup: "http-idempotency-restart-replay"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 1
+    concurrency: 1
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+    requiresExternalRestart: true
+
+  - scenarioId: "kafka-redelivery-non-idempotent"
+    family: "KAFKA_REDELIVERY"
+    comparisonGroup: "kafka-post-ledger-redelivery"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "NON_IDEMPOTENT"
+    consumerFaultMode: "FAIL_AFTER_LEDGER_WRITE_BEFORE_OFFSET_COMMIT"
+    requestCount: 1
+    concurrency: 1
+    requiresEventConsumer: true
+    dockerOnly: true
+
+  - scenarioId: "kafka-redelivery-idempotent"
+    family: "KAFKA_REDELIVERY"
+    comparisonGroup: "kafka-post-ledger-redelivery"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "FAIL_AFTER_LEDGER_WRITE_BEFORE_OFFSET_COMMIT"
+    requestCount: 1
+    concurrency: 1
+    requiresEventConsumer: true
+    dockerOnly: true
+
+  - scenarioId: "kafka-intermittent-redelivery-non-idempotent"
+    family: "KAFKA_REDELIVERY"
+    comparisonGroup: "kafka-intermittent-redelivery"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "NON_IDEMPOTENT"
+    consumerFaultMode: "INTERMITTENT_FAILURE"
+    requestCount: 1
+    concurrency: 1
+    requiresEventConsumer: true
+    dockerOnly: true
+
+  - scenarioId: "kafka-intermittent-redelivery-idempotent"
+    family: "KAFKA_REDELIVERY"
+    comparisonGroup: "kafka-intermittent-redelivery"
+    fraudMode: "NORMAL"
+    resilienceMode: "BASELINE"
+    idempotencyMode: "NONE"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "INTERMITTENT_FAILURE"
+    requestCount: 1
+    concurrency: 1
+    requiresEventConsumer: true
+    dockerOnly: true
+
+  - scenarioId: "combined-controlled-atomic-idempotent"
+    family: "COMBINED"
+    comparisonGroup: "combined-slow-controlled-atomic-consumer"
+    fraudMode: "SLOW"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 60
+    concurrency: 30
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true
+
+  - scenarioId: "combined-timeout-controlled-atomic-idempotent"
+    family: "COMBINED"
+    comparisonGroup: "combined-timeout-controlled-atomic-consumer"
+    fraudMode: "TIMEOUT"
+    resilienceMode: "CONTROLLED"
+    idempotencyMode: "ATOMIC"
+    consumerMode: "IDEMPOTENT"
+    consumerFaultMode: "NORMAL"
+    requestCount: 60
+    concurrency: 30
+    idempotencyKeyStrategy: "SAME_PER_SCENARIO"
+    requiresEventConsumer: true

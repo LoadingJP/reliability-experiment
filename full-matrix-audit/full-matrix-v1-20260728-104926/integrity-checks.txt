@@ -1,0 +1,65 @@
+# Integrity Checks
+
+Run ID: full-matrix-v1-20260728-104926
+Checked at: 2026-07-28T11:36:03.9023274-05:00
+Raw result path: C:\Users\13462\EB2 NIW MICROSERVICES\reliability-full-matrix\results\full-matrix-v1-20260728-104926
+Copied dataset path: C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926
+Checksum manifest: C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926.sha256
+
+## Check Results
+
+PASS: one consistent run ID in metadata - metadata runId=full-matrix-v1-20260728-104926
+PASS: one consistent run ID in requests.csv - unique values=full-matrix-v1-20260728-104926
+PASS: one consistent run ID in scenario-summary.csv - unique values=full-matrix-v1-20260728-104926
+PASS: all configured scenarios represented in scenario summary - configured=42, summary=42, missing=, extra=
+PASS: all configured iterations represented where applicable -
+PASS: timestamps parse and request end time is not before start time - metadataIssues=0, badRequestTimestamps=0, requestEndBeforeStart=0
+PASS: latencies are nonnegative - negativeRows=0
+PASS: request IDs are unique within run - unique=13580, rows=13580
+PASS: skipped scenarios retain reasons - skippedWithoutReason=0
+PASS: failed requests retain errors - failedRequests=6931, withoutError=0
+PASS: requests.csv and requests.json counts match - csv=13580, json=13580
+PASS: scenario-summary.csv and scenario-summary.json counts match - csv=42, json=42
+PASS: no textual NaN in derived runner outputs - run-metadata.json=0; environment.json=0; requests.csv=0; requests.json=0; metrics-before.json=984; metrics-after.json=1008; scenario-summary.csv=0; scenario-summary.json=0; failures.json=0
+PASS: undefined optional summary metrics remain null for skipped scenarios - badSkippedOptionalRows=0
+PASS: no TODO/TBD/SAMPLE/X-Y/fabricated placeholders in raw files - run-metadata.json=0; environment.json=0; requests.csv=0; requests.json=0; metrics-before.json=0; metrics-after.json=0; scenario-summary.csv=0; scenario-summary.json=0; failures.json=0
+
+## Scenario Status Counts
+
+PASSED: 39
+SKIPPED: 3
+
+## Textual NaN Counts
+
+
+File                  TextualNaN
+----                  ----------
+run-metadata.json              0
+environment.json               0
+requests.csv                   0
+requests.json                  0
+metrics-before.json          984
+metrics-after.json          1008
+scenario-summary.csv           0
+scenario-summary.json          0
+failures.json                  0
+
+
+
+
+Note: textual "NaN" occurrences, if present, are in raw Actuator metric snapshot files and are preserved as source payload values. Derived runner outputs were checked separately.
+
+## Placeholder Scan Counts
+
+
+File                  PlaceholderMatches
+----                  ------------------
+run-metadata.json                      0
+environment.json                       0
+requests.csv                           0
+requests.json                          0
+metrics-before.json                    0
+metrics-after.json                     0
+scenario-summary.csv                   0
+scenario-summary.json                  0
+failures.json                          0

@@ -1,0 +1,7 @@
+﻿Run ID: full-matrix-v1-20260728-104926
+Command: java -jar experiment-runner/target/experiment-runner.jar --config experiment-runner/config/full-matrix-v1.yml --run-id full-matrix-v1-20260728-104926 --output-dir results
+Runner startedAt from run-metadata.json: 2026-07-28T16:06:07.464930200Z
+Runner completedAt from run-metadata.json: 2026-07-28T16:29:21.131368100Z
+Duration: 00:23:13.6664379
+Duration seconds: 1393.666
+Background process exit code: not captured; process was polled after it had already exited. Completeness was verified through completedAt, expected raw files, scenario coverage, row counts, and integrity checks.

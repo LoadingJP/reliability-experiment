@@ -1,0 +1,1 @@
+java -jar experiment-runner/target/experiment-runner.jar --config experiment-runner/config/full-matrix-v1.yml --run-id full-matrix-v1-20260728-104926 --output-dir results

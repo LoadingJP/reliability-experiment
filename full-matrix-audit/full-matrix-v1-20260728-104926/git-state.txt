@@ -1,0 +1,43 @@
+Run ID: full-matrix-v1-20260728-104926
+Captured before audit files were created: 2026-07-28T10:49:27.5274268-05:00
+
+Command: Get-Location
+C:\Users\13462\EB2 NIW MICROSERVICES\reliability-full-matrix
+
+Command: git status --short --branch
+## feature/full-matrix-execution...origin/feature/pilot-execution [ahead 1]
+
+Command: git rev-parse --abbrev-ref HEAD
+feature/full-matrix-execution
+
+Command: git rev-parse HEAD
+7d932044113170a6cc86ecbe507f2a2db2fe9956
+
+Command: git log -5 --oneline --decorate
+7d93204 (HEAD -> feature/full-matrix-execution) fix: preserve undefined metrics as missing values
+1118d25 (origin/feature/pilot-execution, feature/pilot-execution) test: execute versioned pilot reliability experiment
+3cd2a9a fix: correct controlled-fraud experiment execution
+7ed9451 (origin/feature/research-v1, feature/research-v1) Merge branch 'feature/experiment-protocol' into feature/research-v1
+bc37068 Merge branch 'feature/research-freeze' into feature/research-v1
+
+Command: git remote -v
+origin	https://github.com/LoadingJP/reliability-experiment.git (fetch)
+origin	https://github.com/LoadingJP/reliability-experiment.git (push)
+
+Command: java -version
+java.exe : openjdk version "21.0.1" 2023-10-17
+At line:15 char:17
++ $javaVersion = (& java -version 2>&1) | Out-String
++                 ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openjdk version "21.0.1" 2023-10-17:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+OpenJDK Runtime Environment (build 21.0.1+12-29)
+OpenJDK 64-Bit Server VM (build 21.0.1+12-29, mixed mode, sharing)
+
+Command: mvn -version
+Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+Maven home: C:\Program Files\apache-maven-3.9.16
+Java version: 21.0.1, vendor: Oracle Corporation, runtime: C:\Program Files\jdk-21.0.1
+Default locale: en_US, platform encoding: UTF-8
+OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"

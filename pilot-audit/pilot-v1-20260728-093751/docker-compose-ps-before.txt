@@ -1,0 +1,7 @@
+Captured pre-pilot from `docker compose ps` after runtime verification and before the Experiment Runner command.
+
+NAME                          IMAGE                                       COMMAND                  SERVICE           CREATED         STATUS                   PORTS
+reliability-event-consumer    reliability-runtime/event-consumer:local    "java -jar /app/app..."   event-consumer    8 minutes ago   Up 6 minutes (healthy)   0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+reliability-fraud-service     reliability-runtime/fraud-service:local     "java -jar /app/app..."   fraud-service     8 minutes ago   Up 8 minutes (healthy)   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+reliability-kafka             confluentinc/cp-kafka:7.6.1                 "/etc/confluent/dock..."  kafka             8 minutes ago   Up 8 minutes (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+reliability-payment-service   reliability-runtime/payment-service:local   "java -jar /app/app..."   payment-service   8 minutes ago   Up 6 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp

@@ -1,0 +1,12 @@
+PASS	one consistent run ID	metadata=pilot-v1-20260728-093751; requests=pilot-v1-20260728-093751; summary=pilot-v1-20260728-093751
+PASS	all configured scenario IDs represented in summary	missing=; extra=
+PASS	iterations present as configured for non-skipped scenarios
+PASS	timestamps parse and end time is not before start time
+PASS	latency is nonnegative	negative rows=0
+PASS	request IDs unique within requests.csv	duplicates=0
+PASS	skipped scenarios include reasons	skipped without reason=0
+PASS	failed request rows retain errors	failed rows without error fields=0
+PASS	requests.csv and requests.json counts match	csv=912; json=912
+PASS	scenario-summary.csv and scenario-summary.json counts match	csv=14; json=14
+PASS	no TODO/TBD/SAMPLE/placeholders/fabricated markers in raw files
+FAIL	no NaN-as-text in raw files	metrics-before.json=328; metrics-after.json=352

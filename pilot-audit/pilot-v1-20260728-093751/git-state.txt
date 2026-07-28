@@ -1,0 +1,21 @@
+git status --short --branch
+## feature/pilot-execution...origin/feature/research-v1 [ahead 1]
+?? pilot-audit/
+
+git log -3 --oneline
+3cd2a9a fix: correct controlled-fraud experiment execution
+7ed9451 Merge branch 'feature/experiment-protocol' into feature/research-v1
+bc37068 Merge branch 'feature/research-freeze' into feature/research-v1
+
+git rev-parse HEAD
+3cd2a9ac40a40612e78bab944f0d959b6910392b
+
+git branch --show-current
+feature/pilot-execution
+
+git remote -v
+origin	https://github.com/LoadingJP/reliability-experiment.git (fetch)
+origin	https://github.com/LoadingJP/reliability-experiment.git (push)
+
+Agent 1 verified source fix: 961224dac05bb666b7ef55df9a2102de02c38b1b
+Agent 1 recommendation: PROCEED_TO_PILOT_WITH_DOCUMENTED_LIMITATION

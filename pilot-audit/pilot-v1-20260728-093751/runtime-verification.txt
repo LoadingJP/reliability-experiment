@@ -1,0 +1,24 @@
+Runtime verification command: .\scripts\verify-runtime.ps1
+
+Attempt 1 result: FAILED before payment flow.
+Observed details:
+- Kafka reachable.
+- payment-events topic existed.
+- Fraud, Payment, and Event Consumer health endpoints were UP.
+- Admin mode/configuration calls were issued.
+- Invoke-RestMethod timed out at scripts\verify-runtime.ps1:47 while calling Event Consumer /admin/status.
+
+Attempt 2 result: FAILED during baseline payment-to-ledger flow.
+Observed details:
+- Payment accepted with paymentId=pay-225287b0-7909-4c1e-ba06-006d5eccea65.
+- event.consumer.events.received.total stayed at 0 for 60 polling attempts.
+- Payment Service log recorded: org.apache.kafka.common.errors.TimeoutException: Topic payment-events not present in metadata after 1000 ms.
+
+Attempt 3 result: PASSED on warmed runtime.
+Observed details:
+- Kafka reachable.
+- payment-events topic existed.
+- Fraud, Payment, and Event Consumer health endpoints were UP.
+- Payment accepted with paymentId=pay-0371a3f5-20af-4da3-86ae-d24713a0803b.
+- event.consumer.events.received.total increased from 0 to 1.
+- event.consumer.ledger.effects.created.total increased from 0 to 1.

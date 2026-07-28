@@ -1,0 +1,31 @@
+{
+  "datasetPath" : "C:\\Users\\13462\\EB2 NIW MICROSERVICES\\research-data\\pilot-v1\\pilot-v1-20260728-093751",
+  "configPath" : "C:\\Users\\13462\\EB2 NIW MICROSERVICES\\reliability-pilot-validation\\experiment-runner\\config\\pilot-v1.yml",
+  "runId" : "pilot-v1-20260728-093751",
+  "checksumResult" : "PASSED",
+  "requestCount" : 912,
+  "scenarioCount" : 14,
+  "configuredScenarioCount" : 14,
+  "iterationCoverage" : 3,
+  "textualNanCount" : 680,
+  "textualNanByFile" : {
+    "metrics-before.json" : 328,
+    "metrics-after.json" : 352
+  },
+  "nullValueCount" : 4008,
+  "missingFieldCount" : 0,
+  "criticalIssueCount" : 0,
+  "warningCount" : 18,
+  "informationalFindingCount" : 9,
+  "rawChecksumVerification" : "PASSED",
+  "jsonValidation" : "PASSED",
+  "csvValidation" : "PASSED",
+  "identifierIntegrity" : "PASSED",
+  "temporalIntegrity" : "PASSED",
+  "crossFileConsistency" : "PASSED",
+  "summaryRecalculation" : "PASSED",
+  "protocolCompliance" : "PASSED",
+  "missingDataInventory" : "PASSED",
+  "recommendation" : "ACCEPT_WITH_WARNINGS",
+  "rawChecksumFailure" : false
+}

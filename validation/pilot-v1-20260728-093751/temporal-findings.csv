@@ -1,0 +1,9 @@
+severity,artifact,scope,field,message,expected,actual
+WARNING,requests.json,pilot-v1-20260728-093751-baseline-normal-i1-r23,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,198,200
+WARNING,requests.json,pilot-v1-20260728-093751-fraud-http-error-baseline-i1-r12,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,181,179
+WARNING,requests.json,pilot-v1-20260728-093751-fraud-http-error-baseline-i1-r13,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,106,104
+WARNING,requests.json,pilot-v1-20260728-093751-fraud-http-error-baseline-i3-r19,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,200,202
+WARNING,requests.json,pilot-v1-20260728-093751-fraud-timeout-controlled-i2-r15,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,95,97
+WARNING,requests.json,pilot-v1-20260728-093751-fraud-timeout-controlled-i2-r21,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,105,103
+WARNING,requests.json,pilot-v1-20260728-093751-idempotency-none-concurrent-i2-r27,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,204,202
+WARNING,requests.json,pilot-v1-20260728-093751-idempotency-non-atomic-concurrent-i3-r21,latencyMs,Timestamp-derived duration differs from recorded latency beyond 1 ms tolerance,290,292

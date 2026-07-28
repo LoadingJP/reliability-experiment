@@ -1,0 +1,10 @@
+severity,artifact,scope,field,message,expected,actual
+INFO,requests.json,evt-pay-ea4c2f32-62fe-41a0-9008-fdf28ca9ee39,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,25
+INFO,requests.json,evt-pay-8e9328bb-0003-4123-8e00-04a1a1cf048d,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,24
+INFO,requests.json,evt-pay-241148f5-0aa6-4a60-8a75-f3138b625d94,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,22
+INFO,requests.json,evt-pay-dcbce3c9-5958-4b12-bc16-2782d09a061d,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,30
+INFO,requests.json,evt-pay-82930493-0eb7-4a96-9f0d-a036f2a35561,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,30
+INFO,requests.json,evt-pay-9da27672-255a-4742-96fd-4aa691942463,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,30
+INFO,requests.json,evt-pay-980ee0b9-5b05-4db4-8e35-66077129734d,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,2
+INFO,requests.json,evt-pay-f7366caf-94e8-4b3a-8b0d-1dd3cc488abb,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,2
+INFO,requests.json,evt-pay-85f83088-23cc-43a0-9795-fd499f2d6fc5,eventId,Duplicate event ID repeats the same payment context,single or consistent duplicate,2

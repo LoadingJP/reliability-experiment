@@ -1,0 +1,10 @@
+file,role,size_bytes,classification,top_level_type,notes
+environment.json,REQUIRED,479,PRESENT_NONEMPTY,object,
+failures.json,REQUIRED,375,PRESENT_NONEMPTY,array,
+metrics-after.json,REQUIRED,3436556,PRESENT_NONEMPTY,array,
+metrics-before.json,REQUIRED,3435611,PRESENT_NONEMPTY,array,
+requests.csv,REQUIRED,336324,PRESENT_NONEMPTY,,
+requests.json,REQUIRED,1540603,PRESENT_NONEMPTY,array,
+run-metadata.json,REQUIRED,10381,PRESENT_NONEMPTY,object,
+scenario-summary.csv,REQUIRED,2503,PRESENT_NONEMPTY,,
+scenario-summary.json,REQUIRED,9597,PRESENT_NONEMPTY,array,

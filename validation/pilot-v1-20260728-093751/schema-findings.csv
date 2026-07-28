@@ -1,0 +1,2 @@
+severity,artifact,scope,field,message,expected,actual
+WARNING,metrics,metric snapshots,NaN,Textual NaN values were preserved and inventoried,0 textual NaN values,680

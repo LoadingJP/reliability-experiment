@@ -3,6 +3,7 @@ package com.jhabindra.research.experimentrunner.core;
 import com.fasterxml.jackson.databind.JsonNode;
 
 import java.util.Map;
+import java.util.OptionalDouble;
 
 public final class MetricValues {
 
@@ -33,9 +34,19 @@ public final class MetricValues {
         for (JsonNode measurement : measurements) {
             String statistic = measurement.path("statistic").asText();
             if ("COUNT".equalsIgnoreCase(statistic) || "VALUE".equalsIgnoreCase(statistic) || "TOTAL".equalsIgnoreCase(statistic)) {
-                return measurement.path("value").asDouble();
+                OptionalDouble value = finiteValue(measurement.path("value"));
+                return value.isPresent() ? value.getAsDouble() : null;
             }
         }
-        return measurements.get(0).path("value").asDouble();
+        OptionalDouble value = finiteValue(measurements.get(0).path("value"));
+        return value.isPresent() ? value.getAsDouble() : null;
+    }
+
+    private static OptionalDouble finiteValue(JsonNode value) {
+        if (!value.isNumber()) {
+            return OptionalDouble.empty();
+        }
+        double number = value.asDouble();
+        return Double.isFinite(number) ? OptionalDouble.of(number) : OptionalDouble.empty();
     }
 }

@@ -16,6 +16,7 @@ import com.jhabindra.research.experimentrunner.model.MetricSnapshot;
 import com.jhabindra.research.experimentrunner.model.RequestObservation;
 import com.jhabindra.research.experimentrunner.model.ScenarioStatus;
 import com.jhabindra.research.experimentrunner.model.ScenarioSummary;
+import com.jhabindra.research.experimentrunner.output.ResultWriter;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -30,6 +31,8 @@ import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -81,6 +84,50 @@ class SummaryAndHealthTest {
     }
 
     @Test
+    void ignoresNonFiniteMetricValuesWhenSummarizing() throws Exception {
+        ScenarioSummarizer summarizer = new ScenarioSummarizer();
+        MetricSnapshot before = snapshot(
+                "before",
+                Map.of("fraud.requests.received", metric("COUNT", 0D)),
+                Map.of("payment.idempotency.prevented.duplicate.executions.total", metric("COUNT", "NaN")),
+                Map.of(
+                        "event.consumer.ledger.effects.created.total", metric("COUNT", "NaN"),
+                        "event.consumer.ledger.effects.duplicate.total", metric("COUNT", "NaN"),
+                        "event.consumer.ledger.effects.prevented.total", metric("COUNT", "NaN")));
+        MetricSnapshot after = snapshot(
+                "after",
+                Map.of("fraud.requests.received", metric("COUNT", "NaN")),
+                Map.of("payment.idempotency.prevented.duplicate.executions.total", metric("COUNT", "NaN")),
+                Map.of(
+                        "event.consumer.ledger.effects.created.total", metric("COUNT", "NaN"),
+                        "event.consumer.ledger.effects.duplicate.total", metric("COUNT", "NaN"),
+                        "event.consumer.ledger.effects.prevented.total", metric("COUNT", "NaN")));
+
+        ScenarioSummary summary = summarizer.summarize(
+                "run",
+                "scenario",
+                List.of(
+                        observation(0, true, "pay-1", false, 200, 2, null),
+                        observation(1, true, "pay-2", false, 200, 3, null)),
+                before,
+                after,
+                ScenarioStatus.PASSED,
+                null);
+
+        assertEquals(5L, summary.observedFraudCalls());
+        assertEquals(2.5D, summary.retryAmplificationFactor());
+        assertNull(summary.ledgerEntries());
+        assertNull(summary.duplicateLedgerEffects());
+        assertNull(summary.preventedDuplicates());
+
+        ResultWriter writer = new ResultWriter(tempDir, "non-finite-summary");
+        writer.writeSummaries(List.of(summary));
+        String json = Files.readString(tempDir.resolve("non-finite-summary").resolve("scenario-summary.json"));
+        assertTrue(json.contains("\"ledgerEntries\" : null"));
+        assertFalse(json.contains("NaN"));
+    }
+
+    @Test
     void healthCheckTimesOutWhenServiceIsDown() throws Exception {
         try (SimpleServer server = new SimpleServer("{\"status\":\"DOWN\"}")) {
             HealthGate gate = new HealthGate(Duration.ofMillis(120), Duration.ofMillis(20));
@@ -121,6 +168,14 @@ class SummaryAndHealthTest {
         event.put("event.consumer.ledger.effects.created.total", metric(ledger));
         event.put("event.consumer.ledger.effects.duplicate.total", metric(duplicateLedger));
         event.put("event.consumer.ledger.effects.prevented.total", metric(eventPrevented));
+        return snapshot(phase, fraud, payment, event);
+    }
+
+    private MetricSnapshot snapshot(
+            String phase,
+            Map<String, JsonNode> fraud,
+            Map<String, JsonNode> payment,
+            Map<String, JsonNode> event) {
         return new MetricSnapshot(
                 "run",
                 "scenario",
@@ -135,10 +190,23 @@ class SummaryAndHealthTest {
     }
 
     private ObjectNode metric(double value) {
+        return metric("COUNT", value);
+    }
+
+    private ObjectNode metric(String statistic, double value) {
         ObjectNode node = JsonSupport.mapper().createObjectNode();
         ArrayNode measurements = node.putArray("measurements");
         ObjectNode measurement = measurements.addObject();
-        measurement.put("statistic", "COUNT");
+        measurement.put("statistic", statistic);
+        measurement.put("value", value);
+        return node;
+    }
+
+    private ObjectNode metric(String statistic, String value) {
+        ObjectNode node = JsonSupport.mapper().createObjectNode();
+        ArrayNode measurements = node.putArray("measurements");
+        ObjectNode measurement = measurements.addObject();
+        measurement.put("statistic", statistic);
         measurement.put("value", value);
         return node;
     }

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" role="img" aria-label="Latency Histogram">
+<rect width="100%" height="100%" fill="#ffffff" />
+<style>text{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}</style>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="700">Latency Histogram</text>
+<text x="30" y="65" font-size="13" fill="#555" text-anchor="start">All measured request observations</text>
+<line x1="90" y1="90" x2="90" y2="630" stroke="#333" stroke-width="1" />
+<line x1="90" y1="630" x2="1160" y2="630" stroke="#333" stroke-width="1" />
+<line x1="90" y1="495" x2="1160" y2="495" stroke="#e0e0e0" stroke-width="1" />
+<text x="80" y="499" font-size="12" fill="#333" text-anchor="end">1665</text>
+<line x1="90" y1="360" x2="1160" y2="360" stroke="#e0e0e0" stroke-width="1" />
+<text x="80" y="364" font-size="12" fill="#333" text-anchor="end">3331</text>
+<line x1="90" y1="225" x2="1160" y2="225" stroke="#e0e0e0" stroke-width="1" />
+<text x="80" y="229" font-size="12" fill="#333" text-anchor="end">4996</text>
+<line x1="90" y1="90" x2="1160" y2="90" stroke="#e0e0e0" stroke-width="1" />
+<text x="80" y="94" font-size="12" fill="#333" text-anchor="end">6661</text>
+<rect x="91" y="90" width="33.667" height="540" fill="#1b9e77" stroke="none" />
+<rect x="126.667" y="468.754" width="33.667" height="161.246" fill="#1b9e77" stroke="none" />
+<rect x="162.333" y="524.448" width="33.667" height="105.552" fill="#1b9e77" stroke="none" />
+<rect x="198" y="588.574" width="33.667" height="41.426" fill="#1b9e77" stroke="none" />
+<rect x="233.667" y="614.759" width="33.667" height="15.241" fill="#1b9e77" stroke="none" />
+<rect x="269.333" y="615.327" width="33.667" height="14.673" fill="#1b9e77" stroke="none" />
+<rect x="305" y="621.245" width="33.667" height="8.755" fill="#1b9e77" stroke="none" />
+<rect x="340.667" y="619.218" width="33.667" height="10.782" fill="#1b9e77" stroke="none" />
+<rect x="376.333" y="622.785" width="33.667" height="7.215" fill="#1b9e77" stroke="none" />
+<rect x="412" y="622.623" width="33.667" height="7.377" fill="#1b9e77" stroke="none" />
+<rect x="447.667" y="623.677" width="33.667" height="6.323" fill="#1b9e77" stroke="none" />
+<rect x="483.333" y="623.19" width="33.667" height="6.81" fill="#1b9e77" stroke="none" />
+<rect x="519" y="622.136" width="33.667" height="7.864" fill="#1b9e77" stroke="none" />
+<rect x="554.667" y="624.893" width="33.667" height="5.107" fill="#1b9e77" stroke="none" />
+<rect x="590.333" y="629.838" width="33.667" height="0.162" fill="#1b9e77" stroke="none" />
+<rect x="626" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="661.667" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="697.333" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="733" y="629.838" width="33.667" height="0.162" fill="#1b9e77" stroke="none" />
+<rect x="768.667" y="549.823" width="33.667" height="80.177" fill="#1b9e77" stroke="none" />
+<rect x="804.333" y="629.27" width="33.667" height="0.73" fill="#1b9e77" stroke="none" />
+<rect x="840" y="629.838" width="33.667" height="0.162" fill="#1b9e77" stroke="none" />
+<rect x="875.667" y="629.919" width="33.667" height="0.081" fill="#1b9e77" stroke="none" />
+<rect x="911.333" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="947" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="982.667" y="607.301" width="33.667" height="22.699" fill="#1b9e77" stroke="none" />
+<rect x="1018.333" y="572.36" width="33.667" height="57.64" fill="#1b9e77" stroke="none" />
+<rect x="1054" y="629.514" width="33.667" height="0.486" fill="#1b9e77" stroke="none" />
+<rect x="1089.667" y="630" width="33.667" height="0" fill="#1b9e77" stroke="none" />
+<rect x="1125.333" y="629.757" width="33.667" height="0.243" fill="#1b9e77" stroke="none" />
+<text x="90" y="675" font-size="13" fill="#222" text-anchor="middle">3 ms</text>
+<text x="625" y="675" font-size="13" fill="#222" text-anchor="middle">2318 ms</text>
+<text x="1160" y="675" font-size="13" fill="#222" text-anchor="middle">4632 ms</text>
+<text x="20" y="360" font-size="13" fill="#222" text-anchor="middle" transform="rotate(-90 20 360)">Request count</text>
+<text x="625" y="702" font-size="13" fill="#222" text-anchor="middle">Latency (ms)</text>
+</svg>

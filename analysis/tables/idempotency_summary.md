@@ -1,0 +1,44 @@
+| scenario_id | idempotency_mode | idempotency_key_strategy | requests_with_idempotency_key | duplicate_responses | conflicts | prevented_duplicates | distinct_payment_ids |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline-normal | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| combined-controlled-atomic-idempotent | ATOMIC | SAME_PER_SCENARIO | 300 | 0 | 35 | 0 | 265 |
+| combined-timeout-controlled-atomic-idempotent | ATOMIC | SAME_PER_SCENARIO | 300 | 0 | 58 | 0 | 242 |
+| fraud-http-error-baseline | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-http-error-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-http-error-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-http-error-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-intermittent-baseline | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-intermittent-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-intermittent-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-intermittent-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-slow-baseline | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-slow-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-slow-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-slow-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-timeout-baseline | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-timeout-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-timeout-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-timeout-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-variable-latency-baseline | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-variable-latency-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-variable-latency-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| fraud-variable-latency-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| idempotency-atomic-changed-payload | ATOMIC | SAME_PER_SCENARIO | 10 | 0 | 5 | 0 | 5 |
+| idempotency-atomic-concurrent | ATOMIC | SAME_PER_SCENARIO | 300 | 295 | 0 | 295 | 5 |
+| idempotency-atomic-restart-replay | ATOMIC | SAME_PER_SCENARIO | 0 | 0 | 0 |  | 0 |
+| idempotency-atomic-sequential | ATOMIC | SAME_PER_SCENARIO | 10 | 5 | 0 | 5 | 5 |
+| idempotency-non-atomic-changed-payload | NON_ATOMIC | SAME_PER_SCENARIO | 10 | 0 | 5 | 0 | 5 |
+| idempotency-non-atomic-concurrent | NON_ATOMIC | SAME_PER_SCENARIO | 300 | 262 | 0 | 0 | 38 |
+| idempotency-non-atomic-restart-replay | NON_ATOMIC | SAME_PER_SCENARIO | 0 | 0 | 0 |  | 0 |
+| idempotency-non-atomic-sequential | NON_ATOMIC | SAME_PER_SCENARIO | 10 | 5 | 0 | 0 | 5 |
+| idempotency-none-changed-payload | NONE | SAME_PER_SCENARIO | 10 | 0 | 0 | 0 | 10 |
+| idempotency-none-concurrent | NONE | SAME_PER_SCENARIO | 300 | 0 | 0 | 0 | 300 |
+| idempotency-none-restart-replay | NONE | SAME_PER_SCENARIO | 0 | 0 | 0 |  | 0 |
+| idempotency-none-sequential | NONE | SAME_PER_SCENARIO | 10 | 0 | 0 | 0 | 10 |
+| kafka-intermittent-redelivery-idempotent | NONE | NONE | 0 | 0 | 0 | 0 | 5 |
+| kafka-intermittent-redelivery-non-idempotent | NONE | NONE | 0 | 0 | 0 | 0 | 5 |
+| kafka-redelivery-idempotent | NONE | NONE | 0 | 0 | 0 | 9 | 5 |
+| kafka-redelivery-non-idempotent | NONE | NONE | 0 | 0 | 0 | 0 | 5 |
+| normal-controlled | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| normal-coordinated | NONE | NONE | 0 | 0 | 0 | 0 | 500 |
+| normal-naive-retry | NONE | NONE | 0 | 0 | 0 | 0 | 500 |

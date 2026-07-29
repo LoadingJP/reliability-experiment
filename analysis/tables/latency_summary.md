@@ -1,0 +1,44 @@
+| scenario_id | request_count | minimum_latency_ms | q1_latency_ms | median_latency_ms | mean_latency_ms | q3_latency_ms | p95_latency_ms | p99_latency_ms | maximum_latency_ms |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| baseline-normal | 500 | 96 | 292.75 | 327 | 370.102 | 433.5 | 611.05 | 795.04 | 896 |
+| combined-controlled-atomic-idempotent | 300 | 23 | 495.75 | 797.5 | 862.147 | 1051.5 | 2024.05 | 2032.4 | 3518 |
+| combined-timeout-controlled-atomic-idempotent | 300 | 13 | 293.5 | 497 | 785.827 | 1193.25 | 2021 | 2062.01 | 2808 |
+| fraud-http-error-baseline | 500 | 60 | 90 | 99 | 106.752 | 112.25 | 178.1 | 207.05 | 248 |
+| fraud-http-error-controlled | 500 | 6 | 11 | 18.5 | 40.218 | 74 | 90 | 100.01 | 286 |
+| fraud-http-error-coordinated | 500 | 7 | 11 | 16 | 36.476 | 72 | 83.05 | 90.01 | 97 |
+| fraud-http-error-naive-retry | 500 | 361 | 371 | 378 | 389.762 | 394 | 440.15 | 600.01 | 613 |
+| fraud-intermittent-baseline | 500 | 61 | 86 | 100 | 105.846 | 116.25 | 177.05 | 191 | 204 |
+| fraud-intermittent-controlled | 500 | 6 | 12 | 17 | 42.606 | 79 | 91.05 | 113.1 | 190 |
+| fraud-intermittent-coordinated | 500 | 7 | 11 | 16 | 40.36 | 76 | 93.05 | 131.06 | 218 |
+| fraud-intermittent-naive-retry | 500 | 55 | 65 | 97.5 | 190.706 | 372 | 444 | 504.03 | 579 |
+| fraud-slow-baseline | 500 | 4005 | 4014 | 4021 | 4036.4 | 4036 | 4098 | 4271.16 | 4632 |
+| fraud-slow-controlled | 500 | 6 | 16 | 84 | 70.724 | 95 | 107 | 187.03 | 1218 |
+| fraud-slow-coordinated | 500 | 4 | 11 | 20 | 52.768 | 86 | 98 | 112.63 | 1282 |
+| fraud-slow-naive-retry | 500 | 4005 | 4014 | 4022 | 4030.038 | 4036 | 4082.05 | 4102.04 | 4172 |
+| fraud-timeout-baseline | 500 | 3005 | 3010 | 3014 | 3017.534 | 3018 | 3042 | 3091.04 | 3148 |
+| fraud-timeout-controlled | 500 | 3 | 7 | 9 | 32.112 | 14 | 79 | 642.01 | 646 |
+| fraud-timeout-coordinated | 500 | 6 | 9 | 11 | 20.778 | 19 | 68.1 | 80 | 87 |
+| fraud-timeout-naive-retry | 500 | 3004 | 3011 | 3016 | 3019.498 | 3021 | 3046.1 | 3084.04 | 3255 |
+| fraud-variable-latency-baseline | 500 | 111 | 586.25 | 1055 | 1061.144 | 1543 | 1904 | 1984.01 | 2008 |
+| fraud-variable-latency-controlled | 500 | 7 | 13 | 20 | 69.864 | 79 | 104 | 1111.02 | 1251 |
+| fraud-variable-latency-coordinated | 500 | 5 | 11 | 20 | 40.46 | 78 | 91.05 | 105 | 126 |
+| fraud-variable-latency-naive-retry | 500 | 114 | 542.25 | 1046 | 1027.89 | 1491.75 | 1899.15 | 1984.04 | 2106 |
+| idempotency-atomic-changed-payload | 10 | 8 | 21.75 | 51.5 | 49.9 | 67 | 97.4 | 107.48 | 110 |
+| idempotency-atomic-concurrent | 300 | 10 | 280.75 | 384 | 382.743 | 500.25 | 700.15 | 849.11 | 871 |
+| idempotency-atomic-restart-replay | 0 |  |  |  |  |  |  |  |  |
+| idempotency-atomic-sequential | 10 | 11 | 14.5 | 56.5 | 55.1 | 88.25 | 108.2 | 109.64 | 110 |
+| idempotency-non-atomic-changed-payload | 10 | 11 | 13 | 41 | 63.5 | 67.75 | 190.95 | 244.59 | 258 |
+| idempotency-non-atomic-concurrent | 300 | 61 | 180.75 | 290 | 280.537 | 389.5 | 574.7 | 671.05 | 696 |
+| idempotency-non-atomic-restart-replay | 0 |  |  |  |  |  |  |  |  |
+| idempotency-non-atomic-sequential | 10 | 8 | 17.25 | 58 | 48.9 | 68.5 | 89.35 | 102.67 | 106 |
+| idempotency-none-changed-payload | 10 | 58 | 58.25 | 59 | 59.1 | 59.75 | 60.55 | 60.91 | 61 |
+| idempotency-none-concurrent | 300 | 65 | 171 | 196.5 | 211.837 | 267.75 | 379.15 | 440.46 | 495 |
+| idempotency-none-restart-replay | 0 |  |  |  |  |  |  |  |  |
+| idempotency-none-sequential | 10 | 54 | 56.25 | 59 | 65.4 | 61.5 | 96.45 | 103.29 | 105 |
+| kafka-intermittent-redelivery-idempotent | 5 | 58 | 59 | 59 | 59 | 59 | 59.8 | 59.96 | 60 |
+| kafka-intermittent-redelivery-non-idempotent | 5 | 57 | 58 | 58 | 58.8 | 59 | 61.4 | 61.88 | 62 |
+| kafka-redelivery-idempotent | 5 | 62 | 67 | 70 | 73 | 74 | 88.4 | 91.28 | 92 |
+| kafka-redelivery-non-idempotent | 5 | 59 | 59 | 60 | 60.2 | 61 | 61.8 | 61.96 | 62 |
+| normal-controlled | 500 | 75 | 185.75 | 201 | 213.44 | 278 | 319.25 | 406 | 430 |
+| normal-coordinated | 500 | 94 | 196 | 213 | 254.02 | 297 | 448.7 | 596.05 | 791 |
+| normal-naive-retry | 500 | 92 | 205 | 294 | 306.174 | 385.5 | 504.2 | 697.08 | 2798 |

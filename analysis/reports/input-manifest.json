@@ -1,0 +1,42 @@
+{
+  "datasetDirectory" : "full-matrix-v1-20260728-104926",
+  "files" : [ {
+    "fileName" : "environment.json",
+    "sha256" : "aa6cec0461324cd2b0d7fa9c8c2c1d42e3c9031daee93c69a64de66500d92928",
+    "sizeBytes" : 485
+  }, {
+    "fileName" : "failures.json",
+    "sha256" : "f93645b35c80600ea87ecfce5d1756ee0bb6de108112f3bc5345f1ff5671a7d9",
+    "sizeBytes" : 1138
+  }, {
+    "fileName" : "metrics-after.json",
+    "sha256" : "4c4ce0091c095f430251a6d42545c138fda68052f0a46089e52001ed642bca25",
+    "sizeBytes" : 10318291
+  }, {
+    "fileName" : "metrics-before.json",
+    "sha256" : "c7b13784ac2386d37215678e26e9f7b08ef136f7cea7a4ed8e12fce539f42dcd",
+    "sizeBytes" : 10316120
+  }, {
+    "fileName" : "requests.csv",
+    "sha256" : "980f46308225ae9b2911d4e6fbca40adb7689afdcd19ddcc05810a2044eb67a1",
+    "sizeBytes" : 5002174
+  }, {
+    "fileName" : "requests.json",
+    "sha256" : "95279283f05f545e7831e173c0cf7b9a09ab008a53d4e00e0908330f55f84179",
+    "sizeBytes" : 23114048
+  }, {
+    "fileName" : "run-metadata.json",
+    "sha256" : "78eb8ce768af55d53f59763895ba01bb2fe95c7d10469a5b656626684bedd71b",
+    "sizeBytes" : 28818
+  }, {
+    "fileName" : "scenario-summary.csv",
+    "sha256" : "4668df33f66994aa282ab2f69b20ec923340fcae20159be04a1f78d31915187f",
+    "sizeBytes" : 6874
+  }, {
+    "fileName" : "scenario-summary.json",
+    "sha256" : "02815eda0d8d9d0886fef7f257f98ca4812542ce1bfa2fa37a9d0f92d0653930",
+    "sizeBytes" : 28900
+  } ],
+  "runId" : "full-matrix-v1-20260728-104926",
+  "schemaVersion" : "1.0"
+}

@@ -1,0 +1,5 @@
+target/
+.mvn/
+.venv/
+__pycache__/
+*.pyc

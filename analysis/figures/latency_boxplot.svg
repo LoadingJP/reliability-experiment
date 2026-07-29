@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1086" viewBox="0 0 1400 1086" role="img" aria-label="Latency Boxplot">
+<rect width="100%" height="100%" fill="#ffffff" />
+<style>text{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}</style>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="700">Latency Boxplot</text>
+<text x="30" y="65" font-size="13" fill="#555" text-anchor="start">Per-scenario latency distributions</text>
+<line x1="340" y1="1031" x2="1290" y2="1031" stroke="#333" stroke-width="1" />
+<line x1="340" y1="95" x2="340" y2="1031" stroke="#e0e0e0" stroke-width="1" />
+<text x="340" y="1051" font-size="12" fill="#333" text-anchor="middle">0 ms</text>
+<line x1="577.5" y1="95" x2="577.5" y2="1031" stroke="#e0e0e0" stroke-width="1" />
+<text x="577.5" y="1051" font-size="12" fill="#333" text-anchor="middle">1158 ms</text>
+<line x1="815" y1="95" x2="815" y2="1031" stroke="#e0e0e0" stroke-width="1" />
+<text x="815" y="1051" font-size="12" fill="#333" text-anchor="middle">2316 ms</text>
+<line x1="1052.5" y1="95" x2="1052.5" y2="1031" stroke="#e0e0e0" stroke-width="1" />
+<text x="1052.5" y="1051" font-size="12" fill="#333" text-anchor="middle">3474 ms</text>
+<line x1="1290" y1="95" x2="1290" y2="1031" stroke="#e0e0e0" stroke-width="1" />
+<text x="1290" y="1051" font-size="12" fill="#333" text-anchor="middle">4632 ms</text>
+<text x="328" y="110" font-size="11" fill="#222" text-anchor="end">fraud-timeout-controlled</text>
+<line x1="340.615" y1="107" x2="472.491" y2="107" stroke="#555" stroke-width="1" />
+<line x1="340.615" y1="102" x2="340.615" y2="112" stroke="#555" stroke-width="1" />
+<line x1="472.491" y1="102" x2="472.491" y2="112" stroke="#555" stroke-width="1" />
+<rect x="341.436" y="100" width="1.436" height="14" fill="#1b9e77" stroke="#333" />
+<line x1="341.846" y1="99" x2="341.846" y2="115" stroke="#111" stroke-width="2" />
+<text x="328" y="134" font-size="11" fill="#222" text-anchor="end">fraud-timeout-coordinated</text>
+<line x1="341.231" y1="131" x2="357.843" y2="131" stroke="#555" stroke-width="1" />
+<line x1="341.231" y1="126" x2="341.231" y2="136" stroke="#555" stroke-width="1" />
+<line x1="357.843" y1="126" x2="357.843" y2="136" stroke="#555" stroke-width="1" />
+<rect x="341.846" y="124" width="2.051" height="14" fill="#d95f02" stroke="#333" />
+<line x1="342.256" y1="123" x2="342.256" y2="139" stroke="#111" stroke-width="2" />
+<text x="328" y="158" font-size="11" fill="#222" text-anchor="end">fraud-http-error-coordinated</text>
+<line x1="341.436" y1="155" x2="359.894" y2="155" stroke="#555" stroke-width="1" />
+<line x1="341.436" y1="150" x2="341.436" y2="160" stroke="#555" stroke-width="1" />
+<line x1="359.894" y1="150" x2="359.894" y2="160" stroke="#555" stroke-width="1" />
+<rect x="342.256" y="148" width="12.511" height="14" fill="#7570b3" stroke="#333" />
+<line x1="343.282" y1="147" x2="343.282" y2="163" stroke="#111" stroke-width="2" />
+<text x="328" y="182" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-coordinated</text>
+<line x1="341.436" y1="179" x2="384.711" y2="179" stroke="#555" stroke-width="1" />
+<line x1="341.436" y1="174" x2="341.436" y2="184" stroke="#555" stroke-width="1" />
+<line x1="384.711" y1="174" x2="384.711" y2="184" stroke="#555" stroke-width="1" />
+<rect x="342.256" y="172" width="13.331" height="14" fill="#e7298a" stroke="#333" />
+<line x1="343.282" y1="171" x2="343.282" y2="187" stroke="#111" stroke-width="2" />
+<text x="328" y="206" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-controlled</text>
+<line x1="341.231" y1="203" x2="378.968" y2="203" stroke="#555" stroke-width="1" />
+<line x1="341.231" y1="198" x2="341.231" y2="208" stroke="#555" stroke-width="1" />
+<line x1="378.968" y1="198" x2="378.968" y2="208" stroke="#555" stroke-width="1" />
+<rect x="342.461" y="196" width="13.741" height="14" fill="#66a61e" stroke="#333" />
+<line x1="343.487" y1="195" x2="343.487" y2="211" stroke="#111" stroke-width="2" />
+<text x="328" y="230" font-size="11" fill="#222" text-anchor="end">fraud-http-error-controlled</text>
+<line x1="341.231" y1="227" x2="398.657" y2="227" stroke="#555" stroke-width="1" />
+<line x1="341.231" y1="222" x2="341.231" y2="232" stroke="#555" stroke-width="1" />
+<line x1="398.657" y1="222" x2="398.657" y2="232" stroke="#555" stroke-width="1" />
+<rect x="342.256" y="220" width="12.921" height="14" fill="#e6ab02" stroke="#333" />
+<line x1="343.794" y1="219" x2="343.794" y2="235" stroke="#111" stroke-width="2" />
+<text x="328" y="254" font-size="11" fill="#222" text-anchor="end">fraud-slow-coordinated</text>
+<line x1="340.82" y1="251" x2="602.932" y2="251" stroke="#555" stroke-width="1" />
+<line x1="340.82" y1="246" x2="340.82" y2="256" stroke="#555" stroke-width="1" />
+<line x1="602.932" y1="246" x2="602.932" y2="256" stroke="#555" stroke-width="1" />
+<rect x="342.256" y="244" width="15.382" height="14" fill="#a6761d" stroke="#333" />
+<line x1="344.102" y1="243" x2="344.102" y2="259" stroke="#111" stroke-width="2" />
+<text x="328" y="278" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-controlled</text>
+<line x1="341.436" y1="275" x2="596.574" y2="275" stroke="#555" stroke-width="1" />
+<line x1="341.436" y1="270" x2="341.436" y2="280" stroke="#555" stroke-width="1" />
+<line x1="596.574" y1="270" x2="596.574" y2="280" stroke="#555" stroke-width="1" />
+<rect x="342.666" y="268" width="13.536" height="14" fill="#666666" stroke="#333" />
+<line x1="344.102" y1="267" x2="344.102" y2="283" stroke="#111" stroke-width="2" />
+<text x="328" y="302" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-coordinated</text>
+<line x1="341.025" y1="299" x2="365.842" y2="299" stroke="#555" stroke-width="1" />
+<line x1="341.025" y1="294" x2="341.025" y2="304" stroke="#555" stroke-width="1" />
+<line x1="365.842" y1="294" x2="365.842" y2="304" stroke="#555" stroke-width="1" />
+<rect x="342.256" y="292" width="13.741" height="14" fill="#1b9e77" stroke="#333" />
+<line x1="344.102" y1="291" x2="344.102" y2="307" stroke="#111" stroke-width="2" />
+<text x="328" y="326" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-changed-payload</text>
+<line x1="342.256" y1="323" x2="392.915" y2="323" stroke="#555" stroke-width="1" />
+<line x1="342.256" y1="318" x2="342.256" y2="328" stroke="#555" stroke-width="1" />
+<line x1="392.915" y1="318" x2="392.915" y2="328" stroke="#555" stroke-width="1" />
+<rect x="342.666" y="316" width="11.229" height="14" fill="#d95f02" stroke="#333" />
+<line x1="348.409" y1="315" x2="348.409" y2="331" stroke="#111" stroke-width="2" />
+<text x="328" y="350" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-changed-payload</text>
+<line x1="341.641" y1="347" x2="362.56" y2="347" stroke="#555" stroke-width="1" />
+<line x1="341.641" y1="342" x2="341.641" y2="352" stroke="#555" stroke-width="1" />
+<line x1="362.56" y1="342" x2="362.56" y2="352" stroke="#555" stroke-width="1" />
+<rect x="344.461" y="340" width="9.281" height="14" fill="#7570b3" stroke="#333" />
+<line x1="350.562" y1="339" x2="350.562" y2="355" stroke="#111" stroke-width="2" />
+<text x="328" y="374" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-sequential</text>
+<line x1="342.256" y1="371" x2="362.56" y2="371" stroke="#555" stroke-width="1" />
+<line x1="342.256" y1="366" x2="342.256" y2="376" stroke="#555" stroke-width="1" />
+<line x1="362.56" y1="366" x2="362.56" y2="376" stroke="#555" stroke-width="1" />
+<rect x="342.974" y="364" width="15.126" height="14" fill="#e7298a" stroke="#333" />
+<line x1="351.588" y1="363" x2="351.588" y2="379" stroke="#111" stroke-width="2" />
+<text x="328" y="398" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-sequential</text>
+<line x1="341.641" y1="395" x2="361.74" y2="395" stroke="#555" stroke-width="1" />
+<line x1="341.641" y1="390" x2="341.641" y2="400" stroke="#555" stroke-width="1" />
+<line x1="361.74" y1="390" x2="361.74" y2="400" stroke="#555" stroke-width="1" />
+<rect x="343.538" y="388" width="10.511" height="14" fill="#66a61e" stroke="#333" />
+<line x1="351.896" y1="387" x2="351.896" y2="403" stroke="#111" stroke-width="2" />
+<text x="328" y="422" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-non-idempotent</text>
+<line x1="351.69" y1="419" x2="352.716" y2="419" stroke="#555" stroke-width="1" />
+<line x1="351.69" y1="414" x2="351.69" y2="424" stroke="#555" stroke-width="1" />
+<line x1="352.716" y1="414" x2="352.716" y2="424" stroke="#555" stroke-width="1" />
+<rect x="351.896" y="412" width="1" height="14" fill="#e6ab02" stroke="#333" />
+<line x1="351.896" y1="411" x2="351.896" y2="427" stroke="#111" stroke-width="2" />
+<text x="328" y="446" font-size="11" fill="#222" text-anchor="end">idempotency-none-changed-payload</text>
+<line x1="351.896" y1="443" x2="352.511" y2="443" stroke="#555" stroke-width="1" />
+<line x1="351.896" y1="438" x2="351.896" y2="448" stroke="#555" stroke-width="1" />
+<line x1="352.511" y1="438" x2="352.511" y2="448" stroke="#555" stroke-width="1" />
+<rect x="351.947" y="436" width="1" height="14" fill="#a6761d" stroke="#333" />
+<line x1="352.101" y1="435" x2="352.101" y2="451" stroke="#111" stroke-width="2" />
+<text x="328" y="470" font-size="11" fill="#222" text-anchor="end">idempotency-none-sequential</text>
+<line x1="351.075" y1="467" x2="361.535" y2="467" stroke="#555" stroke-width="1" />
+<line x1="351.075" y1="462" x2="351.075" y2="472" stroke="#555" stroke-width="1" />
+<line x1="361.535" y1="462" x2="361.535" y2="472" stroke="#555" stroke-width="1" />
+<rect x="351.537" y="460" width="1.077" height="14" fill="#666666" stroke="#333" />
+<line x1="352.101" y1="459" x2="352.101" y2="475" stroke="#111" stroke-width="2" />
+<text x="328" y="494" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-idempotent</text>
+<line x1="351.896" y1="491" x2="352.306" y2="491" stroke="#555" stroke-width="1" />
+<line x1="351.896" y1="486" x2="351.896" y2="496" stroke="#555" stroke-width="1" />
+<line x1="352.306" y1="486" x2="352.306" y2="496" stroke="#555" stroke-width="1" />
+<rect x="352.101" y="484" width="1" height="14" fill="#1b9e77" stroke="#333" />
+<line x1="352.101" y1="483" x2="352.101" y2="499" stroke="#111" stroke-width="2" />
+<text x="328" y="518" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-non-idempotent</text>
+<line x1="352.101" y1="515" x2="352.716" y2="515" stroke="#555" stroke-width="1" />
+<line x1="352.101" y1="510" x2="352.101" y2="520" stroke="#555" stroke-width="1" />
+<line x1="352.716" y1="510" x2="352.716" y2="520" stroke="#555" stroke-width="1" />
+<rect x="352.101" y="508" width="1" height="14" fill="#d95f02" stroke="#333" />
+<line x1="352.306" y1="507" x2="352.306" y2="523" stroke="#111" stroke-width="2" />
+<text x="328" y="542" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-idempotent</text>
+<line x1="352.716" y1="539" x2="358.869" y2="539" stroke="#555" stroke-width="1" />
+<line x1="352.716" y1="534" x2="352.716" y2="544" stroke="#555" stroke-width="1" />
+<line x1="358.869" y1="534" x2="358.869" y2="544" stroke="#555" stroke-width="1" />
+<rect x="353.741" y="532" width="1.436" height="14" fill="#7570b3" stroke="#333" />
+<line x1="354.357" y1="531" x2="354.357" y2="547" stroke="#111" stroke-width="2" />
+<text x="328" y="566" font-size="11" fill="#222" text-anchor="end">fraud-slow-controlled</text>
+<line x1="341.231" y1="563" x2="589.806" y2="563" stroke="#555" stroke-width="1" />
+<line x1="341.231" y1="558" x2="341.231" y2="568" stroke="#555" stroke-width="1" />
+<line x1="589.806" y1="558" x2="589.806" y2="568" stroke="#555" stroke-width="1" />
+<rect x="343.282" y="556" width="16.203" height="14" fill="#e7298a" stroke="#333" />
+<line x1="357.228" y1="555" x2="357.228" y2="571" stroke="#111" stroke-width="2" />
+<text x="328" y="590" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-naive-retry</text>
+<line x1="351.28" y1="587" x2="458.75" y2="587" stroke="#555" stroke-width="1" />
+<line x1="351.28" y1="582" x2="351.28" y2="592" stroke="#555" stroke-width="1" />
+<line x1="458.75" y1="582" x2="458.75" y2="592" stroke="#555" stroke-width="1" />
+<rect x="353.331" y="580" width="62.964" height="14" fill="#66a61e" stroke="#333" />
+<line x1="359.997" y1="579" x2="359.997" y2="595" stroke="#111" stroke-width="2" />
+<text x="328" y="614" font-size="11" fill="#222" text-anchor="end">fraud-http-error-baseline</text>
+<line x1="352.306" y1="611" x2="390.864" y2="611" stroke="#555" stroke-width="1" />
+<line x1="352.306" y1="606" x2="352.306" y2="616" stroke="#555" stroke-width="1" />
+<line x1="390.864" y1="606" x2="390.864" y2="616" stroke="#555" stroke-width="1" />
+<rect x="358.459" y="604" width="4.563" height="14" fill="#e6ab02" stroke="#333" />
+<line x1="360.304" y1="603" x2="360.304" y2="619" stroke="#111" stroke-width="2" />
+<text x="328" y="638" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-baseline</text>
+<line x1="352.511" y1="635" x2="381.839" y2="635" stroke="#555" stroke-width="1" />
+<line x1="352.511" y1="630" x2="352.511" y2="640" stroke="#555" stroke-width="1" />
+<line x1="381.839" y1="630" x2="381.839" y2="640" stroke="#555" stroke-width="1" />
+<rect x="357.638" y="628" width="6.204" height="14" fill="#a6761d" stroke="#333" />
+<line x1="360.509" y1="627" x2="360.509" y2="643" stroke="#111" stroke-width="2" />
+<text x="328" y="662" font-size="11" fill="#222" text-anchor="end">idempotency-none-concurrent</text>
+<line x1="353.331" y1="659" x2="441.522" y2="659" stroke="#555" stroke-width="1" />
+<line x1="353.331" y1="654" x2="353.331" y2="664" stroke="#555" stroke-width="1" />
+<line x1="441.522" y1="654" x2="441.522" y2="664" stroke="#555" stroke-width="1" />
+<rect x="375.071" y="652" width="19.843" height="14" fill="#666666" stroke="#333" />
+<line x1="380.301" y1="651" x2="380.301" y2="667" stroke="#111" stroke-width="2" />
+<text x="328" y="686" font-size="11" fill="#222" text-anchor="end">normal-controlled</text>
+<line x1="355.382" y1="683" x2="428.191" y2="683" stroke="#555" stroke-width="1" />
+<line x1="355.382" y1="678" x2="355.382" y2="688" stroke="#555" stroke-width="1" />
+<line x1="428.191" y1="678" x2="428.191" y2="688" stroke="#555" stroke-width="1" />
+<rect x="378.096" y="676" width="18.92" height="14" fill="#1b9e77" stroke="#333" />
+<line x1="381.224" y1="675" x2="381.224" y2="691" stroke="#111" stroke-width="2" />
+<text x="328" y="710" font-size="11" fill="#222" text-anchor="end">normal-coordinated</text>
+<line x1="359.279" y1="707" x2="502.23" y2="707" stroke="#555" stroke-width="1" />
+<line x1="359.279" y1="702" x2="359.279" y2="712" stroke="#555" stroke-width="1" />
+<line x1="502.23" y1="702" x2="502.23" y2="712" stroke="#555" stroke-width="1" />
+<rect x="380.199" y="700" width="20.715" height="14" fill="#d95f02" stroke="#333" />
+<line x1="383.685" y1="699" x2="383.685" y2="715" stroke="#111" stroke-width="2" />
+<text x="328" y="734" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-concurrent</text>
+<line x1="352.511" y1="731" x2="482.746" y2="731" stroke="#555" stroke-width="1" />
+<line x1="352.511" y1="726" x2="352.511" y2="736" stroke="#555" stroke-width="1" />
+<line x1="482.746" y1="726" x2="482.746" y2="736" stroke="#555" stroke-width="1" />
+<rect x="377.071" y="724" width="42.814" height="14" fill="#7570b3" stroke="#333" />
+<line x1="399.478" y1="723" x2="399.478" y2="739" stroke="#111" stroke-width="2" />
+<text x="328" y="758" font-size="11" fill="#222" text-anchor="end">normal-naive-retry</text>
+<line x1="358.869" y1="755" x2="913.856" y2="755" stroke="#555" stroke-width="1" />
+<line x1="358.869" y1="750" x2="358.869" y2="760" stroke="#555" stroke-width="1" />
+<line x1="913.856" y1="750" x2="913.856" y2="760" stroke="#555" stroke-width="1" />
+<rect x="382.044" y="748" width="37.02" height="14" fill="#e7298a" stroke="#333" />
+<line x1="400.298" y1="747" x2="400.298" y2="763" stroke="#111" stroke-width="2" />
+<text x="328" y="782" font-size="11" fill="#222" text-anchor="end">baseline-normal</text>
+<line x1="359.689" y1="779" x2="523.765" y2="779" stroke="#555" stroke-width="1" />
+<line x1="359.689" y1="774" x2="359.689" y2="784" stroke="#555" stroke-width="1" />
+<line x1="523.765" y1="774" x2="523.765" y2="784" stroke="#555" stroke-width="1" />
+<rect x="400.042" y="772" width="28.867" height="14" fill="#66a61e" stroke="#333" />
+<line x1="407.066" y1="771" x2="407.066" y2="787" stroke="#111" stroke-width="2" />
+<text x="328" y="806" font-size="11" fill="#222" text-anchor="end">fraud-http-error-naive-retry</text>
+<line x1="414.039" y1="803" x2="465.723" y2="803" stroke="#555" stroke-width="1" />
+<line x1="414.039" y1="798" x2="414.039" y2="808" stroke="#555" stroke-width="1" />
+<line x1="465.723" y1="798" x2="465.723" y2="808" stroke="#555" stroke-width="1" />
+<rect x="416.09" y="796" width="4.717" height="14" fill="#e6ab02" stroke="#333" />
+<line x1="417.526" y1="795" x2="417.526" y2="811" stroke="#111" stroke-width="2" />
+<text x="328" y="830" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-concurrent</text>
+<line x1="342.051" y1="827" x2="518.638" y2="827" stroke="#555" stroke-width="1" />
+<line x1="342.051" y1="822" x2="342.051" y2="832" stroke="#555" stroke-width="1" />
+<line x1="518.638" y1="822" x2="518.638" y2="832" stroke="#555" stroke-width="1" />
+<rect x="397.58" y="820" width="45.018" height="14" fill="#a6761d" stroke="#333" />
+<line x1="418.756" y1="819" x2="418.756" y2="835" stroke="#111" stroke-width="2" />
+<text x="328" y="854" font-size="11" fill="#222" text-anchor="end">combined-timeout-controlled-atomic-idempotent</text>
+<line x1="342.666" y1="851" x2="915.907" y2="851" stroke="#555" stroke-width="1" />
+<line x1="342.666" y1="846" x2="342.666" y2="856" stroke="#555" stroke-width="1" />
+<line x1="915.907" y1="846" x2="915.907" y2="856" stroke="#555" stroke-width="1" />
+<rect x="400.195" y="844" width="184.534" height="14" fill="#666666" stroke="#333" />
+<line x1="441.932" y1="843" x2="441.932" y2="859" stroke="#111" stroke-width="2" />
+<text x="328" y="878" font-size="11" fill="#222" text-anchor="end">combined-controlled-atomic-idempotent</text>
+<line x1="344.717" y1="875" x2="1061.524" y2="875" stroke="#555" stroke-width="1" />
+<line x1="344.717" y1="870" x2="344.717" y2="880" stroke="#555" stroke-width="1" />
+<line x1="1061.524" y1="870" x2="1061.524" y2="880" stroke="#555" stroke-width="1" />
+<rect x="441.676" y="868" width="113.982" height="14" fill="#1b9e77" stroke="#333" />
+<line x1="503.563" y1="867" x2="503.563" y2="883" stroke="#111" stroke-width="2" />
+<text x="328" y="902" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-naive-retry</text>
+<line x1="363.381" y1="899" x2="771.93" y2="899" stroke="#555" stroke-width="1" />
+<line x1="363.381" y1="894" x2="363.381" y2="904" stroke="#555" stroke-width="1" />
+<line x1="771.93" y1="894" x2="771.93" y2="904" stroke="#555" stroke-width="1" />
+<rect x="451.213" y="892" width="194.738" height="14" fill="#d95f02" stroke="#333" />
+<line x1="554.529" y1="891" x2="554.529" y2="907" stroke="#111" stroke-width="2" />
+<text x="328" y="926" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-baseline</text>
+<line x1="362.766" y1="923" x2="751.831" y2="923" stroke="#555" stroke-width="1" />
+<line x1="362.766" y1="918" x2="362.766" y2="928" stroke="#555" stroke-width="1" />
+<line x1="751.831" y1="918" x2="751.831" y2="928" stroke="#555" stroke-width="1" />
+<rect x="460.237" y="916" width="196.225" height="14" fill="#7570b3" stroke="#333" />
+<line x1="556.375" y1="915" x2="556.375" y2="931" stroke="#111" stroke-width="2" />
+<text x="328" y="950" font-size="11" fill="#222" text-anchor="end">fraud-timeout-baseline</text>
+<line x1="956.31" y1="947" x2="985.639" y2="947" stroke="#555" stroke-width="1" />
+<line x1="956.31" y1="942" x2="956.31" y2="952" stroke="#555" stroke-width="1" />
+<line x1="985.639" y1="942" x2="985.639" y2="952" stroke="#555" stroke-width="1" />
+<rect x="957.336" y="940" width="1.641" height="14" fill="#e7298a" stroke="#333" />
+<line x1="958.156" y1="939" x2="958.156" y2="955" stroke="#111" stroke-width="2" />
+<text x="328" y="974" font-size="11" fill="#222" text-anchor="end">fraud-timeout-naive-retry</text>
+<line x1="956.105" y1="971" x2="1007.584" y2="971" stroke="#555" stroke-width="1" />
+<line x1="956.105" y1="966" x2="956.105" y2="976" stroke="#555" stroke-width="1" />
+<line x1="1007.584" y1="966" x2="1007.584" y2="976" stroke="#555" stroke-width="1" />
+<rect x="957.541" y="964" width="2.051" height="14" fill="#66a61e" stroke="#333" />
+<line x1="958.566" y1="963" x2="958.566" y2="979" stroke="#111" stroke-width="2" />
+<text x="328" y="998" font-size="11" fill="#222" text-anchor="end">fraud-slow-baseline</text>
+<line x1="1161.405" y1="995" x2="1290" y2="995" stroke="#555" stroke-width="1" />
+<line x1="1161.405" y1="990" x2="1161.405" y2="1000" stroke="#555" stroke-width="1" />
+<line x1="1290" y1="990" x2="1290" y2="1000" stroke="#555" stroke-width="1" />
+<rect x="1163.251" y="988" width="4.512" height="14" fill="#e6ab02" stroke="#333" />
+<line x1="1164.687" y1="987" x2="1164.687" y2="1003" stroke="#111" stroke-width="2" />
+<text x="328" y="1022" font-size="11" fill="#222" text-anchor="end">fraud-slow-naive-retry</text>
+<line x1="1161.405" y1="1019" x2="1195.656" y2="1019" stroke="#555" stroke-width="1" />
+<line x1="1161.405" y1="1014" x2="1161.405" y2="1024" stroke="#555" stroke-width="1" />
+<line x1="1195.656" y1="1014" x2="1195.656" y2="1024" stroke="#555" stroke-width="1" />
+<rect x="1163.251" y="1012" width="4.512" height="14" fill="#a6761d" stroke="#333" />
+<line x1="1164.892" y1="1011" x2="1164.892" y2="1027" stroke="#111" stroke-width="2" />
+<text x="815" y="1068" font-size="13" fill="#222" text-anchor="middle">Latency (ms)</text>
+</svg>

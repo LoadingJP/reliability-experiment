@@ -1,0 +1,6 @@
+# The analysis pipeline is implemented as a deterministic Java 21 CLI.
+# Python packages are not required.
+#
+# Runtime prerequisites:
+# - Java 21
+# - Maven 3.9+

@@ -1,0 +1,161 @@
+{
+  "schemaVersion": "1.0",
+  "histogramBins": 30,
+  "requiredFiles": [
+    "environment.json",
+    "failures.json",
+    "metrics-after.json",
+    "metrics-before.json",
+    "requests.csv",
+    "requests.json",
+    "run-metadata.json",
+    "scenario-summary.csv",
+    "scenario-summary.json"
+  ],
+  "csvSchemas": {
+    "requests.csv": [
+      "run_id",
+      "scenario_id",
+      "iteration",
+      "request_index",
+      "request_id",
+      "idempotency_key",
+      "event_id",
+      "start_time",
+      "end_time",
+      "latency_ms",
+      "http_status",
+      "success",
+      "payment_id",
+      "duplicate",
+      "error_type",
+      "error_message",
+      "fraud_mode",
+      "resilience_mode",
+      "idempotency_mode",
+      "consumer_mode",
+      "consumer_fault_mode",
+      "concurrency"
+    ],
+    "scenario-summary.csv": [
+      "run_id",
+      "scenario_id",
+      "total_requests",
+      "successful_requests",
+      "failed_requests",
+      "success_rate",
+      "minimum_latency_ms",
+      "maximum_latency_ms",
+      "mean_latency_ms",
+      "median_latency_ms",
+      "p95_latency_ms",
+      "p99_latency_ms",
+      "distinct_payment_ids",
+      "duplicate_responses",
+      "conflicts",
+      "observed_fraud_calls",
+      "retry_amplification_factor",
+      "ledger_entries",
+      "duplicate_ledger_effects",
+      "prevented_duplicates",
+      "scenario_status",
+      "skip_reason"
+    ]
+  },
+  "jsonSchemas": {
+    "requests.json": [
+      "runId",
+      "scenarioId",
+      "iteration",
+      "requestIndex",
+      "requestId",
+      "startTime",
+      "endTime",
+      "latencyMs",
+      "httpStatus",
+      "success",
+      "fraudMode",
+      "resilienceMode",
+      "idempotencyMode",
+      "consumerMode",
+      "consumerFaultMode",
+      "concurrency"
+    ],
+    "scenario-summary.json": [
+      "runId",
+      "scenarioId",
+      "totalRequests",
+      "successfulRequests",
+      "failedRequests",
+      "successRate",
+      "minimumLatencyMs",
+      "maximumLatencyMs",
+      "meanLatencyMs",
+      "medianLatencyMs",
+      "p95LatencyMs",
+      "p99LatencyMs",
+      "distinctPaymentIds",
+      "duplicateResponses",
+      "conflicts",
+      "scenarioStatus"
+    ],
+    "failures.json": [
+      "runId",
+      "scenarioId",
+      "phase",
+      "errorType",
+      "timestamp"
+    ],
+    "metrics-before.json": [
+      "runId",
+      "scenarioId",
+      "phase",
+      "capturedAt",
+      "fraudMetrics",
+      "paymentMetrics",
+      "eventConsumerMetrics"
+    ],
+    "metrics-after.json": [
+      "runId",
+      "scenarioId",
+      "phase",
+      "capturedAt",
+      "fraudMetrics",
+      "paymentMetrics",
+      "eventConsumerMetrics"
+    ],
+    "environment.json": [
+      "capturedAt",
+      "javaVersion",
+      "javaVendor",
+      "osName",
+      "osVersion",
+      "osArch"
+    ],
+    "run-metadata.json": [
+      "runId",
+      "startedAt",
+      "completedAt",
+      "startingCommit",
+      "branch",
+      "configuration"
+    ]
+  },
+  "optionalRequestJsonFields": [
+    "fraudServiceCallCount",
+    "retryCount",
+    "paymentStatus",
+    "finalOutcome",
+    "conflictReason",
+    "rawResponse"
+  ],
+  "optionalScenarioConfigFields": [
+    "family",
+    "comparisonGroup",
+    "idempotencyKeyStrategy",
+    "changedPayloadDuplicate",
+    "dockerOnly",
+    "requiresEventConsumer",
+    "requiresExternalRestart"
+  ]
+}

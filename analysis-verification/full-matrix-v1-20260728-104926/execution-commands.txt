@@ -1,0 +1,50 @@
+# Execution Commands
+
+Baseline commands:
+
+~~~powershell
+Get-Location
+git status --short --branch
+git log -7 --oneline --decorate
+git remote -v
+java -version
+mvn -version
+~~~
+
+Raw checksum command: Get-FileHash -Algorithm SHA256 over the nine required raw files, compared to C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926.sha256.
+
+Test command:
+
+~~~powershell
+mvn -q -f analysis\pom.xml test
+~~~
+
+Analysis run 1:
+
+~~~powershell
+.\analysis\run-analysis.ps1 -DatasetPath "C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926" -OutputRoot "C:\Users\13462\EB2 NIW MICROSERVICES\analysis-output-verification-work\full-matrix-v1-20260728-104926\run-1-20260730-verify"
+~~~
+
+Observed run 1: start 2026-07-30T09:16:06.7220905-05:00; complete 2026-07-30T09:17:02.2159782-05:00; duration 55.494 seconds; exit code 0.
+
+Analysis run 2:
+
+~~~powershell
+.\analysis\run-analysis.ps1 -DatasetPath "C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926" -OutputRoot "C:\Users\13462\EB2 NIW MICROSERVICES\analysis-output-verification-work\full-matrix-v1-20260728-104926\run-2-20260730-verify"
+~~~
+
+Observed run 2: start 2026-07-30T09:17:27.0022846-05:00; complete 2026-07-30T09:18:21.0307407-05:00; duration 54.028 seconds; exit code 0.
+
+Independent verifier command:
+
+~~~powershell
+.\analysis-verification\full-matrix-v1-20260728-104926\independent-verification.ps1
+~~~
+
+Final Git checks:
+
+~~~powershell
+git status
+git diff --check
+git grep line-start conflict marker check across tracked files
+~~~

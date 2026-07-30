@@ -1,0 +1,11 @@
+﻿COMMAND: mvn -q -f analysis\pom.xml test
+STARTED_LOCAL: 2026-07-30T09:15:22.1023547-05:00
+EXIT_CODE: 0
+
+SUREFIRE SUMMARY:
+TEST-com.jhabindra.research.analysis.CsvParserTest.xml: tests=2 failures=0 errors=0 skipped=0
+TEST-com.jhabindra.research.analysis.DeterministicOutputTest.xml: tests=1 failures=0 errors=0 skipped=0
+TEST-com.jhabindra.research.analysis.JsonParsingTest.xml: tests=1 failures=0 errors=0 skipped=0
+TEST-com.jhabindra.research.analysis.MissingColumnsTest.xml: tests=1 failures=0 errors=0 skipped=0
+TEST-com.jhabindra.research.analysis.SchemaValidationTest.xml: tests=2 failures=0 errors=0 skipped=0
+TOTAL: tests=7 passed=7 failures=0 errors=0 skipped=0

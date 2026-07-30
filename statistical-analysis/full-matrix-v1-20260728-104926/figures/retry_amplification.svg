@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1091" viewBox="0 0 1400 1091" role="img" aria-label="Retry Amplification">
+<rect width="100%" height="100%" fill="#ffffff" />
+<style>text{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}</style>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="700">Retry Amplification</text>
+<text x="30" y="65" font-size="13" fill="#555" text-anchor="start">Observed fraud calls per request</text>
+<line x1="350" y1="1036" x2="1270" y2="1036" stroke="#333" stroke-width="1" />
+<line x1="350" y1="95" x2="350" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="350" y="1056" font-size="12" fill="#333" text-anchor="middle">0</text>
+<line x1="580" y1="95" x2="580" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="580" y="1056" font-size="12" fill="#333" text-anchor="middle">0.75</text>
+<line x1="810" y1="95" x2="810" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="810" y="1056" font-size="12" fill="#333" text-anchor="middle">1.5</text>
+<line x1="1040" y1="95" x2="1040" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="1040" y="1056" font-size="12" fill="#333" text-anchor="middle">2.25</text>
+<line x1="1270" y1="95" x2="1270" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="1270" y="1056" font-size="12" fill="#333" text-anchor="middle">3</text>
+<text x="338" y="110" font-size="11" fill="#222" text-anchor="end">fraud-http-error-naive-retry</text>
+<rect x="350" y="100" width="920" height="14" fill="#1b9e77" stroke="none" />
+<text x="1276" y="111" font-size="11" fill="#222" text-anchor="start">3x</text>
+<text x="338" y="134" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-naive-retry</text>
+<rect x="350" y="124" width="512.747" height="14" fill="#d95f02" stroke="none" />
+<text x="868.747" y="135" font-size="11" fill="#222" text-anchor="start">1.672x</text>
+<text x="338" y="158" font-size="11" fill="#222" text-anchor="end">baseline-normal</text>
+<rect x="350" y="148" width="306.667" height="14" fill="#7570b3" stroke="none" />
+<text x="662.667" y="159" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="182" font-size="11" fill="#222" text-anchor="end">fraud-http-error-baseline</text>
+<rect x="350" y="172" width="306.667" height="14" fill="#e7298a" stroke="none" />
+<text x="662.667" y="183" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="206" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-baseline</text>
+<rect x="350" y="196" width="306.667" height="14" fill="#66a61e" stroke="none" />
+<text x="662.667" y="207" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="230" font-size="11" fill="#222" text-anchor="end">fraud-slow-baseline</text>
+<rect x="350" y="220" width="306.667" height="14" fill="#e6ab02" stroke="none" />
+<text x="662.667" y="231" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="254" font-size="11" fill="#222" text-anchor="end">fraud-slow-naive-retry</text>
+<rect x="350" y="244" width="306.667" height="14" fill="#a6761d" stroke="none" />
+<text x="662.667" y="255" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="278" font-size="11" fill="#222" text-anchor="end">fraud-timeout-baseline</text>
+<rect x="350" y="268" width="306.667" height="14" fill="#666666" stroke="none" />
+<text x="662.667" y="279" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="302" font-size="11" fill="#222" text-anchor="end">fraud-timeout-naive-retry</text>
+<rect x="350" y="292" width="306.667" height="14" fill="#1b9e77" stroke="none" />
+<text x="662.667" y="303" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="326" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-baseline</text>
+<rect x="350" y="316" width="306.667" height="14" fill="#d95f02" stroke="none" />
+<text x="662.667" y="327" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="350" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-naive-retry</text>
+<rect x="350" y="340" width="306.667" height="14" fill="#7570b3" stroke="none" />
+<text x="662.667" y="351" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="374" font-size="11" fill="#222" text-anchor="end">idempotency-none-changed-payload</text>
+<rect x="350" y="364" width="306.667" height="14" fill="#e7298a" stroke="none" />
+<text x="662.667" y="375" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="398" font-size="11" fill="#222" text-anchor="end">idempotency-none-concurrent</text>
+<rect x="350" y="388" width="306.667" height="14" fill="#66a61e" stroke="none" />
+<text x="662.667" y="399" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="422" font-size="11" fill="#222" text-anchor="end">idempotency-none-sequential</text>
+<rect x="350" y="412" width="306.667" height="14" fill="#e6ab02" stroke="none" />
+<text x="662.667" y="423" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="446" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-idempotent</text>
+<rect x="350" y="436" width="306.667" height="14" fill="#a6761d" stroke="none" />
+<text x="662.667" y="447" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="470" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-non-idempotent</text>
+<rect x="350" y="460" width="306.667" height="14" fill="#666666" stroke="none" />
+<text x="662.667" y="471" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="494" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-idempotent</text>
+<rect x="350" y="484" width="306.667" height="14" fill="#1b9e77" stroke="none" />
+<text x="662.667" y="495" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="518" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-non-idempotent</text>
+<rect x="350" y="508" width="306.667" height="14" fill="#d95f02" stroke="none" />
+<text x="662.667" y="519" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="542" font-size="11" fill="#222" text-anchor="end">normal-controlled</text>
+<rect x="350" y="532" width="306.667" height="14" fill="#7570b3" stroke="none" />
+<text x="662.667" y="543" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="566" font-size="11" fill="#222" text-anchor="end">normal-coordinated</text>
+<rect x="350" y="556" width="306.667" height="14" fill="#e7298a" stroke="none" />
+<text x="662.667" y="567" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="590" font-size="11" fill="#222" text-anchor="end">normal-naive-retry</text>
+<rect x="350" y="580" width="306.667" height="14" fill="#66a61e" stroke="none" />
+<text x="662.667" y="591" font-size="11" fill="#222" text-anchor="start">1x</text>
+<text x="338" y="614" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-changed-payload</text>
+<rect x="350" y="604" width="153.333" height="14" fill="#e6ab02" stroke="none" />
+<text x="509.333" y="615" font-size="11" fill="#222" text-anchor="start">0.5x</text>
+<text x="338" y="638" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-sequential</text>
+<rect x="350" y="628" width="153.333" height="14" fill="#a6761d" stroke="none" />
+<text x="509.333" y="639" font-size="11" fill="#222" text-anchor="start">0.5x</text>
+<text x="338" y="662" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-changed-payload</text>
+<rect x="350" y="652" width="153.333" height="14" fill="#666666" stroke="none" />
+<text x="509.333" y="663" font-size="11" fill="#222" text-anchor="start">0.5x</text>
+<text x="338" y="686" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-sequential</text>
+<rect x="350" y="676" width="153.333" height="14" fill="#1b9e77" stroke="none" />
+<text x="509.333" y="687" font-size="11" fill="#222" text-anchor="start">0.5x</text>
+<text x="338" y="710" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-concurrent</text>
+<rect x="350" y="700" width="38.844" height="14" fill="#d95f02" stroke="none" />
+<text x="394.844" y="711" font-size="11" fill="#222" text-anchor="start">0.127x</text>
+<text x="338" y="734" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-controlled</text>
+<rect x="350" y="724" width="9.813" height="14" fill="#7570b3" stroke="none" />
+<text x="365.813" y="735" font-size="11" fill="#222" text-anchor="start">0.032x</text>
+<text x="338" y="758" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-controlled</text>
+<rect x="350" y="748" width="6.133" height="14" fill="#e7298a" stroke="none" />
+<text x="362.133" y="759" font-size="11" fill="#222" text-anchor="start">0.02x</text>
+<text x="338" y="782" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-concurrent</text>
+<rect x="350" y="772" width="5.111" height="14" fill="#66a61e" stroke="none" />
+<text x="361.111" y="783" font-size="11" fill="#222" text-anchor="start">0.017x</text>
+<text x="338" y="806" font-size="11" fill="#222" text-anchor="end">combined-controlled-atomic-idempotent</text>
+<rect x="350" y="796" width="4.089" height="14" fill="#e6ab02" stroke="none" />
+<text x="360.089" y="807" font-size="11" fill="#222" text-anchor="start">0.013x</text>
+<text x="338" y="830" font-size="11" fill="#222" text-anchor="end">combined-timeout-controlled-atomic-idempotent</text>
+<rect x="350" y="820" width="4.089" height="14" fill="#a6761d" stroke="none" />
+<text x="360.089" y="831" font-size="11" fill="#222" text-anchor="start">0.013x</text>
+<text x="338" y="854" font-size="11" fill="#222" text-anchor="end">fraud-http-error-controlled</text>
+<rect x="350" y="844" width="1.227" height="14" fill="#666666" stroke="none" />
+<text x="357.227" y="855" font-size="11" fill="#222" text-anchor="start">0.004x</text>
+<text x="338" y="878" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-coordinated</text>
+<rect x="350" y="868" width="1.227" height="14" fill="#1b9e77" stroke="none" />
+<text x="357.227" y="879" font-size="11" fill="#222" text-anchor="start">0.004x</text>
+<text x="338" y="902" font-size="11" fill="#222" text-anchor="end">fraud-slow-controlled</text>
+<rect x="350" y="892" width="1.227" height="14" fill="#d95f02" stroke="none" />
+<text x="357.227" y="903" font-size="11" fill="#222" text-anchor="start">0.004x</text>
+<text x="338" y="926" font-size="11" fill="#222" text-anchor="end">fraud-slow-coordinated</text>
+<rect x="350" y="916" width="1.227" height="14" fill="#7570b3" stroke="none" />
+<text x="357.227" y="927" font-size="11" fill="#222" text-anchor="start">0.004x</text>
+<text x="338" y="950" font-size="11" fill="#222" text-anchor="end">fraud-http-error-coordinated</text>
+<rect x="350" y="940" width="0" height="14" fill="#e7298a" stroke="none" />
+<text x="356" y="951" font-size="11" fill="#222" text-anchor="start">0x</text>
+<text x="338" y="974" font-size="11" fill="#222" text-anchor="end">fraud-timeout-controlled</text>
+<rect x="350" y="964" width="0" height="14" fill="#66a61e" stroke="none" />
+<text x="356" y="975" font-size="11" fill="#222" text-anchor="start">0x</text>
+<text x="338" y="998" font-size="11" fill="#222" text-anchor="end">fraud-timeout-coordinated</text>
+<rect x="350" y="988" width="0" height="14" fill="#e6ab02" stroke="none" />
+<text x="356" y="999" font-size="11" fill="#222" text-anchor="start">0x</text>
+<text x="338" y="1022" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-coordinated</text>
+<rect x="350" y="1012" width="0" height="14" fill="#a6761d" stroke="none" />
+<text x="356" y="1023" font-size="11" fill="#222" text-anchor="start">0x</text>
+<text x="810" y="1073" font-size="13" fill="#222" text-anchor="middle">Amplification factor</text>
+</svg>

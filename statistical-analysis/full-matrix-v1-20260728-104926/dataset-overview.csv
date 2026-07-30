@@ -1,0 +1,224 @@
+category,item,value,source
+run,run_id,full-matrix-v1-20260728-104926,run-metadata.json.runId
+run,dataset_path,C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926,analysis CLI --dataset
+run,run_started_at_utc,2026-07-28T16:06:07.464930200Z,run-metadata.json.startedAt
+run,run_completed_at_utc,2026-07-28T16:29:21.131368100Z,run-metadata.json.completedAt
+run,run_duration_seconds,1393.666,completedAt - startedAt
+scenario,configured_scenarios,42,run-metadata.json.configuration.scenarios
+scenario,scenario_families,7,configuration.scenarios[].family
+scenario,configured_iterations,5,requests.iteration
+request,request_rows,13580,requests.csv
+scenario,passed_scenarios,39,scenario-summary.csv.scenario_status
+scenario,failed_scenarios,0,scenario-summary.csv.scenario_status
+scenario,skipped_scenarios,3,scenario-summary.csv.scenario_status
+validation,dataset_validation_verdict_inherited,PASS,full-matrix-audit validation-report.md
+validation,analysis_output_verification_verdict_inherited,PASS,analysis-verification report
+validation,warnings_inherited,0,full-matrix-audit validation-report.md
+validation,errors_inherited,0,full-matrix-audit validation-report.md
+missing,raw_textual_nan_metrics_before,984,metrics-before.json textual source values
+missing,raw_textual_nan_metrics_after,1008,metrics-after.json textual source values
+missing,verified_derived_output_textual_nan,0,analysis-verification missing-value-verification.md
+included_observations_by_family,BASELINE,2000,scenario-summary.csv.total_requests
+included_observations_by_family,COMBINED,600,scenario-summary.csv.total_requests
+included_observations_by_family,FRAUD_FAULT,2500,scenario-summary.csv.total_requests
+included_observations_by_family,HTTP_IDEMPOTENCY,960,scenario-summary.csv.total_requests
+included_observations_by_family,KAFKA_REDELIVERY,20,scenario-summary.csv.total_requests
+included_observations_by_family,RETRY_AMPLIFICATION,7500,scenario-summary.csv.total_requests
+excluded_observation_reason,idempotency-atomic-restart-replay,Scenario requires external process restart orchestration; no restart command is configured.,scenario-summary.csv.skip_reason
+excluded_observation_reason,idempotency-non-atomic-restart-replay,Scenario requires external process restart orchestration; no restart command is configured.,scenario-summary.csv.skip_reason
+excluded_observation_reason,idempotency-none-restart-replay,Scenario requires external process restart orchestration; no restart command is configured.,scenario-summary.csv.skip_reason
+request_distribution,baseline-normal|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,baseline-normal|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,baseline-normal|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,baseline-normal|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,baseline-normal|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,combined-controlled-atomic-idempotent|iteration_1,60,requests.csv.scenario_id + iteration
+request_distribution,combined-controlled-atomic-idempotent|iteration_2,60,requests.csv.scenario_id + iteration
+request_distribution,combined-controlled-atomic-idempotent|iteration_3,60,requests.csv.scenario_id + iteration
+request_distribution,combined-controlled-atomic-idempotent|iteration_4,60,requests.csv.scenario_id + iteration
+request_distribution,combined-controlled-atomic-idempotent|iteration_5,60,requests.csv.scenario_id + iteration
+request_distribution,combined-timeout-controlled-atomic-idempotent|iteration_1,60,requests.csv.scenario_id + iteration
+request_distribution,combined-timeout-controlled-atomic-idempotent|iteration_2,60,requests.csv.scenario_id + iteration
+request_distribution,combined-timeout-controlled-atomic-idempotent|iteration_3,60,requests.csv.scenario_id + iteration
+request_distribution,combined-timeout-controlled-atomic-idempotent|iteration_4,60,requests.csv.scenario_id + iteration
+request_distribution,combined-timeout-controlled-atomic-idempotent|iteration_5,60,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-baseline|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-baseline|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-baseline|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-baseline|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-baseline|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-http-error-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-baseline|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-baseline|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-baseline|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-baseline|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-baseline|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-intermittent-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-baseline|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-baseline|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-baseline|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-baseline|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-baseline|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-slow-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-baseline|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-baseline|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-baseline|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-baseline|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-baseline|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-timeout-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-baseline|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-baseline|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-baseline|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-baseline|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-baseline|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,fraud-variable-latency-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-changed-payload|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-changed-payload|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-changed-payload|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-changed-payload|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-changed-payload|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-concurrent|iteration_1,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-concurrent|iteration_2,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-concurrent|iteration_3,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-concurrent|iteration_4,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-concurrent|iteration_5,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-sequential|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-sequential|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-sequential|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-sequential|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-atomic-sequential|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-changed-payload|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-changed-payload|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-changed-payload|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-changed-payload|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-changed-payload|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-concurrent|iteration_1,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-concurrent|iteration_2,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-concurrent|iteration_3,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-concurrent|iteration_4,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-concurrent|iteration_5,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-sequential|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-sequential|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-sequential|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-sequential|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-non-atomic-sequential|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-changed-payload|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-changed-payload|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-changed-payload|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-changed-payload|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-changed-payload|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-concurrent|iteration_1,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-concurrent|iteration_2,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-concurrent|iteration_3,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-concurrent|iteration_4,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-concurrent|iteration_5,60,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-sequential|iteration_1,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-sequential|iteration_2,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-sequential|iteration_3,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-sequential|iteration_4,2,requests.csv.scenario_id + iteration
+request_distribution,idempotency-none-sequential|iteration_5,2,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-idempotent|iteration_1,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-idempotent|iteration_2,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-idempotent|iteration_3,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-idempotent|iteration_4,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-idempotent|iteration_5,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-non-idempotent|iteration_1,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-non-idempotent|iteration_2,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-non-idempotent|iteration_3,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-non-idempotent|iteration_4,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-intermittent-redelivery-non-idempotent|iteration_5,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-idempotent|iteration_1,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-idempotent|iteration_2,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-idempotent|iteration_3,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-idempotent|iteration_4,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-idempotent|iteration_5,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-non-idempotent|iteration_1,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-non-idempotent|iteration_2,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-non-idempotent|iteration_3,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-non-idempotent|iteration_4,1,requests.csv.scenario_id + iteration
+request_distribution,kafka-redelivery-non-idempotent|iteration_5,1,requests.csv.scenario_id + iteration
+request_distribution,normal-controlled|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,normal-controlled|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,normal-controlled|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,normal-controlled|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,normal-controlled|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,normal-coordinated|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,normal-coordinated|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,normal-coordinated|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,normal-coordinated|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,normal-coordinated|iteration_5,100,requests.csv.scenario_id + iteration
+request_distribution,normal-naive-retry|iteration_1,100,requests.csv.scenario_id + iteration
+request_distribution,normal-naive-retry|iteration_2,100,requests.csv.scenario_id + iteration
+request_distribution,normal-naive-retry|iteration_3,100,requests.csv.scenario_id + iteration
+request_distribution,normal-naive-retry|iteration_4,100,requests.csv.scenario_id + iteration
+request_distribution,normal-naive-retry|iteration_5,100,requests.csv.scenario_id + iteration

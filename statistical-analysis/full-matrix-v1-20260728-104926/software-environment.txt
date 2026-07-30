@@ -1,0 +1,15 @@
+Analysis JVM:
+java.version=21.0.1
+java.vendor=Oracle Corporation
+java.home=C:\Program Files\jdk-21.0.1
+os.name=Windows 11
+os.version=10.0
+os.arch=amd64
+file.encoding=UTF-8
+user.timezone=America/Chicago
+
+Dataset environment source: environment.json
+Run branch: feature/full-matrix-execution
+Run starting commit: 7d932044113170a6cc86ecbe507f2a2db2fe9956
+Analysis git branch: feature/statistical-analysis
+Analysis git commit at generation: 9bf5e5a8fccb7590c29d428a559bbe4dd974e7f7

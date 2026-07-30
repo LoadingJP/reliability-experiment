@@ -1,0 +1,10 @@
+file,bytes,last_write_time_utc,writable_by_current_process,sha256_before,note
+environment.json,485,2026-07-28T16:06:07.515968100Z,true,aa6cec0461324cd2b0d7fa9c8c2c1d42e3c9031daee93c69a64de66500d92928,Captured before statistical package generation
+failures.json,1138,2026-07-28T16:29:23.907205100Z,true,f93645b35c80600ea87ecfce5d1756ee0bb6de108112f3bc5345f1ff5671a7d9,Captured before statistical package generation
+metrics-after.json,10318291,2026-07-28T16:29:23.894522Z,true,4c4ce0091c095f430251a6d42545c138fda68052f0a46089e52001ed642bca25,Captured before statistical package generation
+metrics-before.json,10316120,2026-07-28T16:29:23.493242Z,true,c7b13784ac2386d37215678e26e9f7b08ef136f7cea7a4ed8e12fce539f42dcd,Captured before statistical package generation
+requests.csv,5002174,2026-07-28T16:29:23.154947400Z,true,980f46308225ae9b2911d4e6fbca40adb7689afdcd19ddcc05810a2044eb67a1,Captured before statistical package generation
+requests.json,23114048,2026-07-28T16:29:22.942813900Z,true,95279283f05f545e7831e173c0cf7b9a09ab008a53d4e00e0908330f55f84179,Captured before statistical package generation
+run-metadata.json,28818,2026-07-28T16:29:21.955034600Z,true,78eb8ce768af55d53f59763895ba01bb2fe95c7d10469a5b656626684bedd71b,Captured before statistical package generation
+scenario-summary.csv,6874,2026-07-28T16:29:23.902427400Z,true,4668df33f66994aa282ab2f69b20ec923340fcae20159be04a1f78d31915187f,Captured before statistical package generation
+scenario-summary.json,28900,2026-07-28T16:29:23.898944300Z,true,02815eda0d8d9d0886fef7f257f98ca4812542ce1bfa2fa37a9d0f92d0653930,Captured before statistical package generation

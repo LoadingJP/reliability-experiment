@@ -1,0 +1,16 @@
+source_file,variable,total_records,missing_records,missing_fraction,treatment
+requests.csv,idempotency_key,13580,12020,0.885,Blank means no Idempotency-Key was sent; not converted to zero
+requests.csv,event_id,13580,93,0.007,Blank when no payment ID exists; not treated as publication count
+requests.csv,payment_id,13580,93,0.007,Blank when unavailable
+requests.csv,error_type,13580,6649,0.49,Blank for non-error observations
+requests.csv,error_message,13580,6649,0.49,Blank for non-error observations
+requests.json,fraudServiceCallCount,13580,0,0,Optional response field; not imputed
+requests.json,retryCount,13580,0,0,Optional response field; not imputed
+requests.json,paymentStatus,13580,0,0,Optional response field; not imputed
+requests.json,finalOutcome,13580,0,0,Optional response field; not imputed
+requests.json,conflictReason,13580,13477,0.992,Optional response field; not imputed
+scenario-summary.csv,observed_fraud_calls,42,3,0.071,Optional derived metric; blank is preserved and not converted to zero
+scenario-summary.csv,retry_amplification_factor,42,3,0.071,Optional derived metric; blank is preserved and not converted to zero
+scenario-summary.csv,ledger_entries,42,3,0.071,Optional derived metric; blank is preserved and not converted to zero
+scenario-summary.csv,duplicate_ledger_effects,42,3,0.071,Optional derived metric; blank is preserved and not converted to zero
+scenario-summary.csv,prevented_duplicates,42,3,0.071,Optional derived metric; blank is preserved and not converted to zero

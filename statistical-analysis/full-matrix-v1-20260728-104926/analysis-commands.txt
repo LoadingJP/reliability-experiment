@@ -1,0 +1,21 @@
+Required gate commands:
+Get-Location
+git status --short --branch
+git log -10 --oneline --decorate
+git remote -v
+java -version
+mvn -version
+
+Test command:
+mvn -q -f analysis\pom.xml test
+
+Analysis command:
+.\analysis\run-analysis.ps1 -DatasetPath "C:\Users\13462\EB2 NIW MICROSERVICES\research-data\full-matrix-v1\full-matrix-v1-20260728-104926" -OutputRoot "C:\Users\13462\EB2 NIW MICROSERVICES\reliability-statistical-analysis\analysis" -StatisticalOutputRoot "C:\Users\13462\EB2 NIW MICROSERVICES\reliability-statistical-analysis\statistical-analysis"
+
+Post-analysis checks:
+git status --short --branch
+git diff --check
+anchored merge-marker scan for lines beginning with seven left-angle, equals, or right-angle characters
+
+Notes:
+Raw experiment execution was not rerun. The dataset path was read-only by analysis convention; raw hashes are recorded before and after package generation.

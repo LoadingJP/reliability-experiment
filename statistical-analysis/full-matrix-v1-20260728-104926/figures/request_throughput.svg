@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1091" viewBox="0 0 1400 1091" role="img" aria-label="Request Throughput">
+<rect width="100%" height="100%" fill="#ffffff" />
+<style>text{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}</style>
+<text x="30" y="40" font-size="22" fill="#111" text-anchor="start" font-weight="700">Request Throughput</text>
+<text x="30" y="65" font-size="13" fill="#555" text-anchor="start">Measured requests per second by scenario</text>
+<line x1="350" y1="1036" x2="1270" y2="1036" stroke="#333" stroke-width="1" />
+<line x1="350" y1="95" x2="350" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="350" y="1056" font-size="12" fill="#333" text-anchor="middle">0</text>
+<line x1="580" y1="95" x2="580" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="580" y="1056" font-size="12" fill="#333" text-anchor="middle">104.167</text>
+<line x1="810" y1="95" x2="810" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="810" y="1056" font-size="12" fill="#333" text-anchor="middle">208.333</text>
+<line x1="1040" y1="95" x2="1040" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="1040" y="1056" font-size="12" fill="#333" text-anchor="middle">312.5</text>
+<line x1="1270" y1="95" x2="1270" y2="1036" stroke="#e0e0e0" stroke-width="1" />
+<text x="1270" y="1056" font-size="12" fill="#333" text-anchor="middle">416.667</text>
+<text x="338" y="110" font-size="11" fill="#222" text-anchor="end">fraud-timeout-coordinated</text>
+<rect x="350" y="100" width="920" height="14" fill="#1b9e77" stroke="none" />
+<text x="1276" y="111" font-size="11" fill="#222" text-anchor="start">416.667 req/s</text>
+<text x="338" y="134" font-size="11" fill="#222" text-anchor="end">fraud-timeout-controlled</text>
+<rect x="350" y="124" width="667.069" height="14" fill="#d95f02" stroke="none" />
+<text x="1023.069" y="135" font-size="11" fill="#222" text-anchor="start">302.115 req/s</text>
+<text x="338" y="158" font-size="11" fill="#222" text-anchor="end">fraud-http-error-coordinated</text>
+<rect x="350" y="148" width="578.313" height="14" fill="#7570b3" stroke="none" />
+<text x="934.313" y="159" font-size="11" fill="#222" text-anchor="start">261.917 req/s</text>
+<text x="338" y="182" font-size="11" fill="#222" text-anchor="end">fraud-http-error-controlled</text>
+<rect x="350" y="172" width="514.206" height="14" fill="#e7298a" stroke="none" />
+<text x="870.206" y="183" font-size="11" fill="#222" text-anchor="start">232.883 req/s</text>
+<text x="338" y="206" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-coordinated</text>
+<rect x="350" y="196" width="496.85" height="14" fill="#66a61e" stroke="none" />
+<text x="852.85" y="207" font-size="11" fill="#222" text-anchor="start">225.023 req/s</text>
+<text x="338" y="230" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-coordinated</text>
+<rect x="350" y="220" width="489.362" height="14" fill="#e6ab02" stroke="none" />
+<text x="845.362" y="231" font-size="11" fill="#222" text-anchor="start">221.631 req/s</text>
+<text x="338" y="254" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-controlled</text>
+<rect x="350" y="244" width="483.151" height="14" fill="#a6761d" stroke="none" />
+<text x="839.151" y="255" font-size="11" fill="#222" text-anchor="start">218.818 req/s</text>
+<text x="338" y="278" font-size="11" fill="#222" text-anchor="end">fraud-slow-coordinated</text>
+<rect x="350" y="268" width="322.996" height="14" fill="#666666" stroke="none" />
+<text x="678.996" y="279" font-size="11" fill="#222" text-anchor="start">146.284 req/s</text>
+<text x="338" y="302" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-controlled</text>
+<rect x="350" y="292" width="255.792" height="14" fill="#1b9e77" stroke="none" />
+<text x="611.792" y="303" font-size="11" fill="#222" text-anchor="start">115.848 req/s</text>
+<text x="338" y="326" font-size="11" fill="#222" text-anchor="end">idempotency-none-concurrent</text>
+<rect x="350" y="316" width="255.753" height="14" fill="#d95f02" stroke="none" />
+<text x="611.753" y="327" font-size="11" fill="#222" text-anchor="start">115.83 req/s</text>
+<text x="338" y="350" font-size="11" fill="#222" text-anchor="end">fraud-slow-controlled</text>
+<rect x="350" y="340" width="254.144" height="14" fill="#7570b3" stroke="none" />
+<text x="610.144" y="351" font-size="11" fill="#222" text-anchor="start">115.101 req/s</text>
+<text x="338" y="374" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-baseline</text>
+<rect x="350" y="364" width="196.862" height="14" fill="#e7298a" stroke="none" />
+<text x="552.862" y="375" font-size="11" fill="#222" text-anchor="start">89.158 req/s</text>
+<text x="338" y="398" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-concurrent</text>
+<rect x="350" y="388" width="196.034" height="14" fill="#66a61e" stroke="none" />
+<text x="552.034" y="399" font-size="11" fill="#222" text-anchor="start">88.784 req/s</text>
+<text x="338" y="422" font-size="11" fill="#222" text-anchor="end">fraud-http-error-baseline</text>
+<rect x="350" y="412" width="192.94" height="14" fill="#e6ab02" stroke="none" />
+<text x="548.94" y="423" font-size="11" fill="#222" text-anchor="start">87.382 req/s</text>
+<text x="338" y="446" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-concurrent</text>
+<rect x="350" y="436" width="141.357" height="14" fill="#a6761d" stroke="none" />
+<text x="497.357" y="447" font-size="11" fill="#222" text-anchor="start">64.02 req/s</text>
+<text x="338" y="470" font-size="11" fill="#222" text-anchor="end">fraud-intermittent-naive-retry</text>
+<rect x="350" y="460" width="103.769" height="14" fill="#666666" stroke="none" />
+<text x="459.769" y="471" font-size="11" fill="#222" text-anchor="start">46.997 req/s</text>
+<text x="338" y="494" font-size="11" fill="#222" text-anchor="end">normal-controlled</text>
+<rect x="350" y="484" width="98.247" height="14" fill="#1b9e77" stroke="none" />
+<text x="454.247" y="495" font-size="11" fill="#222" text-anchor="start">44.496 req/s</text>
+<text x="338" y="518" font-size="11" fill="#222" text-anchor="end">normal-coordinated</text>
+<rect x="350" y="508" width="83.371" height="14" fill="#d95f02" stroke="none" />
+<text x="439.371" y="519" font-size="11" fill="#222" text-anchor="start">37.759 req/s</text>
+<text x="338" y="542" font-size="11" fill="#222" text-anchor="end">combined-timeout-controlled-atomic-idempotent</text>
+<rect x="350" y="532" width="69.955" height="14" fill="#7570b3" stroke="none" />
+<text x="425.955" y="543" font-size="11" fill="#222" text-anchor="start">31.682 req/s</text>
+<text x="338" y="566" font-size="11" fill="#222" text-anchor="end">normal-naive-retry</text>
+<rect x="350" y="556" width="61.306" height="14" fill="#e7298a" stroke="none" />
+<text x="417.306" y="567" font-size="11" fill="#222" text-anchor="start">27.765 req/s</text>
+<text x="338" y="590" font-size="11" fill="#222" text-anchor="end">baseline-normal</text>
+<rect x="350" y="580" width="57.167" height="14" fill="#66a61e" stroke="none" />
+<text x="413.167" y="591" font-size="11" fill="#222" text-anchor="start">25.891 req/s</text>
+<text x="338" y="614" font-size="11" fill="#222" text-anchor="end">fraud-http-error-naive-retry</text>
+<rect x="350" y="604" width="55.519" height="14" fill="#e6ab02" stroke="none" />
+<text x="411.519" y="615" font-size="11" fill="#222" text-anchor="start">25.145 req/s</text>
+<text x="338" y="638" font-size="11" fill="#222" text-anchor="end">combined-controlled-atomic-idempotent</text>
+<rect x="350" y="628" width="52.203" height="14" fill="#a6761d" stroke="none" />
+<text x="408.203" y="639" font-size="11" fill="#222" text-anchor="start">23.643 req/s</text>
+<text x="338" y="662" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-sequential</text>
+<rect x="350" y="652" width="44.516" height="14" fill="#666666" stroke="none" />
+<text x="400.516" y="663" font-size="11" fill="#222" text-anchor="start">20.161 req/s</text>
+<text x="338" y="686" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-changed-payload</text>
+<rect x="350" y="676" width="43.81" height="14" fill="#1b9e77" stroke="none" />
+<text x="399.81" y="687" font-size="11" fill="#222" text-anchor="start">19.841 req/s</text>
+<text x="338" y="710" font-size="11" fill="#222" text-anchor="end">idempotency-atomic-sequential</text>
+<rect x="350" y="700" width="39.784" height="14" fill="#d95f02" stroke="none" />
+<text x="395.784" y="711" font-size="11" fill="#222" text-anchor="start">18.018 req/s</text>
+<text x="338" y="734" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-idempotent</text>
+<rect x="350" y="724" width="37.172" height="14" fill="#7570b3" stroke="none" />
+<text x="393.172" y="735" font-size="11" fill="#222" text-anchor="start">16.835 req/s</text>
+<text x="338" y="758" font-size="11" fill="#222" text-anchor="end">kafka-intermittent-redelivery-non-idempotent</text>
+<rect x="350" y="748" width="37.172" height="14" fill="#e7298a" stroke="none" />
+<text x="393.172" y="759" font-size="11" fill="#222" text-anchor="start">16.835 req/s</text>
+<text x="338" y="782" font-size="11" fill="#222" text-anchor="end">idempotency-none-changed-payload</text>
+<rect x="350" y="772" width="37.047" height="14" fill="#66a61e" stroke="none" />
+<text x="393.047" y="783" font-size="11" fill="#222" text-anchor="start">16.779 req/s</text>
+<text x="338" y="806" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-non-idempotent</text>
+<rect x="350" y="796" width="36.436" height="14" fill="#e6ab02" stroke="none" />
+<text x="392.436" y="807" font-size="11" fill="#222" text-anchor="start">16.502 req/s</text>
+<text x="338" y="830" font-size="11" fill="#222" text-anchor="end">idempotency-non-atomic-changed-payload</text>
+<rect x="350" y="820" width="34.5" height="14" fill="#a6761d" stroke="none" />
+<text x="390.5" y="831" font-size="11" fill="#222" text-anchor="start">15.625 req/s</text>
+<text x="338" y="854" font-size="11" fill="#222" text-anchor="end">idempotency-none-sequential</text>
+<rect x="350" y="844" width="33.455" height="14" fill="#666666" stroke="none" />
+<text x="389.455" y="855" font-size="11" fill="#222" text-anchor="start">15.152 req/s</text>
+<text x="338" y="878" font-size="11" fill="#222" text-anchor="end">kafka-redelivery-idempotent</text>
+<rect x="350" y="868" width="30" height="14" fill="#1b9e77" stroke="none" />
+<text x="386" y="879" font-size="11" fill="#222" text-anchor="start">13.587 req/s</text>
+<text x="338" y="902" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-naive-retry</text>
+<rect x="350" y="892" width="19.948" height="14" fill="#d95f02" stroke="none" />
+<text x="375.948" y="903" font-size="11" fill="#222" text-anchor="start">9.035 req/s</text>
+<text x="338" y="926" font-size="11" fill="#222" text-anchor="end">fraud-variable-latency-baseline</text>
+<rect x="350" y="916" width="19.175" height="14" fill="#7570b3" stroke="none" />
+<text x="375.175" y="927" font-size="11" fill="#222" text-anchor="start">8.684 req/s</text>
+<text x="338" y="950" font-size="11" fill="#222" text-anchor="end">fraud-timeout-baseline</text>
+<rect x="350" y="940" width="7.311" height="14" fill="#e7298a" stroke="none" />
+<text x="363.311" y="951" font-size="11" fill="#222" text-anchor="start">3.311 req/s</text>
+<text x="338" y="974" font-size="11" fill="#222" text-anchor="end">fraud-timeout-naive-retry</text>
+<rect x="350" y="964" width="7.302" height="14" fill="#66a61e" stroke="none" />
+<text x="363.302" y="975" font-size="11" fill="#222" text-anchor="start">3.307 req/s</text>
+<text x="338" y="998" font-size="11" fill="#222" text-anchor="end">fraud-slow-naive-retry</text>
+<rect x="350" y="988" width="5.472" height="14" fill="#e6ab02" stroke="none" />
+<text x="361.472" y="999" font-size="11" fill="#222" text-anchor="start">2.478 req/s</text>
+<text x="338" y="1022" font-size="11" fill="#222" text-anchor="end">fraud-slow-baseline</text>
+<rect x="350" y="1012" width="5.447" height="14" fill="#a6761d" stroke="none" />
+<text x="361.447" y="1023" font-size="11" fill="#222" text-anchor="start">2.467 req/s</text>
+<text x="810" y="1073" font-size="13" fill="#222" text-anchor="middle">Requests per second</text>
+</svg>

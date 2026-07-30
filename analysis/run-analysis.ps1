@@ -1,6 +1,7 @@
 param(
     [string]$DatasetPath = "",
     [string]$OutputRoot = "",
+    [string]$StatisticalOutputRoot = "",
     [switch]$SkipTests
 )
 
@@ -15,9 +16,13 @@ if ([string]::IsNullOrWhiteSpace($DatasetPath)) {
 if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
     $OutputRoot = $AnalysisRoot
 }
+if ([string]::IsNullOrWhiteSpace($StatisticalOutputRoot)) {
+    $StatisticalOutputRoot = Join-Path $RepositoryRoot "statistical-analysis"
+}
 
 $DatasetPath = [System.IO.Path]::GetFullPath($DatasetPath)
 $OutputRoot = [System.IO.Path]::GetFullPath($OutputRoot)
+$StatisticalOutputRoot = [System.IO.Path]::GetFullPath($StatisticalOutputRoot)
 $ConfigPath = Join-Path $AnalysisRoot "config\analysis-config.json"
 $JarPath = Join-Path $AnalysisRoot "target\analysis-pipeline.jar"
 
@@ -38,4 +43,4 @@ if (-not $SkipTests) {
 }
 
 & $MavenCommand.Source -q -f (Join-Path $AnalysisRoot "pom.xml") -DskipTests package
-& java -jar $JarPath --dataset $DatasetPath --output $OutputRoot --config $ConfigPath
+& java -jar $JarPath --dataset $DatasetPath --output $OutputRoot --statistical-output $StatisticalOutputRoot --config $ConfigPath

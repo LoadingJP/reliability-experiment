@@ -18,14 +18,15 @@ final class DeterministicOutputTest {
     void rerunningPipelineProducesIdenticalOutputs() throws Exception {
         Path dataset = tempDir.resolve("dataset");
         Path output = tempDir.resolve("analysis-output");
+        Path statisticalOutput = tempDir.resolve("statistical-analysis");
         TestDatasets.writeMinimalDataset(dataset);
 
         AnalysisPipeline pipeline = new AnalysisPipeline(AnalysisConfig.defaults());
-        pipeline.run(dataset, output);
-        Map<String, byte[]> firstSnapshot = snapshot(output);
+        pipeline.run(dataset, output, statisticalOutput);
+        Map<String, byte[]> firstSnapshot = snapshot(tempDir);
 
-        pipeline.run(dataset, output);
-        Map<String, byte[]> secondSnapshot = snapshot(output);
+        pipeline.run(dataset, output, statisticalOutput);
+        Map<String, byte[]> secondSnapshot = snapshot(tempDir);
 
         assertEquals(firstSnapshot.keySet(), secondSnapshot.keySet());
         for (String file : firstSnapshot.keySet()) {

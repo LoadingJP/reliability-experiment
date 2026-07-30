@@ -11,7 +11,8 @@ record AnalysisResult(
         ExperimentDataset dataset,
         List<String> tableFiles,
         List<String> figureFiles,
-        List<String> reportFiles) {
+        List<String> reportFiles,
+        List<String> statisticalFiles) {
 }
 
 final class AnalysisPipeline {
@@ -28,6 +29,10 @@ final class AnalysisPipeline {
     }
 
     AnalysisResult run(Path datasetPath, Path outputRoot) {
+        return run(datasetPath, outputRoot, null);
+    }
+
+    AnalysisResult run(Path datasetPath, Path outputRoot, Path statisticalOutputRoot) {
         Path output = outputRoot.toAbsolutePath().normalize();
         ExperimentDataset data = new DatasetReader(config).read(datasetPath);
         prepareOutput(output);
@@ -44,7 +49,10 @@ final class AnalysisPipeline {
 
         List<String> figures = new FigureWriter().writeFigures(data, config, output.resolve("figures"));
         List<String> reports = new ReportWriter().writeReports(data, config, tables, figures, output.resolve("reports"));
-        return new AnalysisResult(data, tableFiles, figures, reports);
+        List<String> statisticalFiles = statisticalOutputRoot == null
+                ? List.of()
+                : new StatisticalPackageWriter().write(data, output, statisticalOutputRoot, tables, figures);
+        return new AnalysisResult(data, tableFiles, figures, reports, statisticalFiles);
     }
 
     private void prepareOutput(Path outputRoot) {
